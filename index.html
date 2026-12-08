@@ -1,0 +1,1961 @@
+/* Built-in Themes */ [data-theme="cosmic"] { --bg-primary: #090a1a;
+--bg-secondary: #131533; --bg-gradient: radial-gradient(circle at 15% 15%,
+#2a1b54 0%, #10122e 50%, #050612 100%); --accent: #8b5cf6; --accent-2: #ec4899;
+--accent-3: #06b6d4; --accent-glow: rgba(139, 92, 246, 0.4); }
+[data-theme="ocean"] { --bg-primary: #041524; --bg-secondary: #08233a;
+--bg-gradient: linear-gradient(135deg, #041524 0%, #0a2e4d 50%, #03111f 100%);
+--accent: #0ea5e9; --accent-2: #2dd4bf; --accent-3: #38bdf8; --accent-glow:
+rgba(14, 165, 233, 0.4); } [data-theme="forest"] { --bg-primary: #051b14;
+--bg-secondary: #0a2b20; --bg-gradient: linear-gradient(135deg, #041710 0%,
+#0c3828 50%, #03120c 100%); --accent: #10b981; --accent-2: #84cc16; --accent-3:
+#34d399; --accent-glow: rgba(16, 185, 129, 0.4); } [data-theme="sunset"] {
+--bg-primary: #1f0d16; --bg-secondary: #2e1320; --bg-gradient:
+linear-gradient(135deg, #2b101b 0%, #4a1c24 45%, #1c0b16 100%); --accent:
+#f97316; --accent-2: #f43f5e; --accent-3: #fbbf24; --accent-glow:
+rgba(249, 115, 22, 0.4); } [data-theme="royal"] { --bg-primary: #110e07;
+--bg-secondary: #1e180b; --bg-gradient: linear-gradient(135deg, #171207 0%,
+#2d220d 50%, #0f0c05 100%); --accent: #eab308; --accent-2: #f59e0b; --accent-3:
+#fde047; --accent-glow: rgba(234, 179, 8, 0.35); } [data-theme="cyberpunk"] {
+--bg-primary: #090014; --bg-secondary: #140028; --bg-gradient:
+linear-gradient(135deg, #090014 0%, #1c0038 50%, #05000a 100%); --accent:
+#ff007f; --accent-2: #00f0ff; --accent-3: #fcee09; --accent-glow:
+rgba(255, 0, 127, 0.45); } [data-theme="minimal"] { --bg-primary: #f1f5f9;
+--bg-secondary: #ffffff; --bg-gradient: linear-gradient(135deg, #f8fafc 0%,
+#e2e8f0 100%); --card-bg: rgba(255, 255, 255, 0.85); --card-bg-hover:
+rgba(255, 255, 255, 0.98); --card-border: rgba(15, 23, 42, 0.1); --text-primary:
+#0f172a; --text-secondary: #334155; --text-muted: #64748b; --accent: #4f46e5;
+--accent-2: #0ea5e9; --accent-3: #10b981; --accent-glow:
+rgba(79, 70, 229, 0.25); --shadow: 0 10px 30px rgba(15, 23, 42, 0.08); }
+[data-theme="amoled"] { --bg-primary: #000000; --bg-secondary: #0a0a0a;
+--bg-gradient: #000000; --card-bg: rgba(18, 18, 20, 0.9); --card-bg-hover:
+rgba(28, 28, 32, 0.95); --card-border: rgba(255, 255, 255, 0.14); --accent:
+#3b82f6; --accent-2: #a855f7; --accent-3: #22d3ee; --accent-glow:
+rgba(59, 130, 246, 0.35); } [data-contrast="high"] { --card-border:
+currentColor; --text-muted: var(--text-secondary); }
+[data-card-style="neumorph"] .card, [data-card-style="neumorph"] .stat-card {
+box-shadow: 8px 8px 18px rgba(0,0,0,0.4), -6px -6px 14px rgba(255,255,255,0.04);
+backdrop-filter: none; } [data-card-style="solid"] .card,
+[data-card-style="solid"] .stat-card { background: var(--bg-secondary);
+backdrop-filter: none; }
+
+  - { box-sizing: border-box; margin: 0; padding: 0; } html { font-size:
+    calc(15px * var(--font-scale)); scroll-behavior: smooth; } body {
+    font-family: var(--font-main); background: var(--bg-primary);
+    background-image: var(--bg-gradient); background-attachment: fixed; color:
+    var(--text-primary); min-height: 100vh; overflow-x: hidden;
+    line-height: 1.55; transition: background var(--anim-speed) ease, color
+    var(--anim-speed) ease; }
+
+/* Animated Ambient Orbs */ .ambient-bg { position: fixed; inset: 0;
+pointer-events: none; z-index: 0; overflow: hidden; } .ambient-orb { position:
+absolute; border-radius: 50%; filter: blur(90px); opacity: 0.22; animation:
+floatOrb 18s infinite alternate ease-in-out; } .orb-1 { width: 420px;
+height: 420px; background: var(--accent); top: -100px; left: -100px; } .orb-2 {
+width: 380px; height: 380px; background: var(--accent-2); bottom: -120px; right:
+-80px; animation-delay: -6s; } .orb-3 { width: 280px; height: 280px; background:
+var(--accent-3); top: 45%; left: 55%; animation-delay: -12s; } @keyframes
+floatOrb { 0% { transform: translate(0, 0) scale(1); } 100% { transform:
+translate(40px, -30px) scale(1.12); } }
+
+/* Scrollbar */ ::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: transparent; } ::-webkit-scrollbar-thumb
+{ background: rgba(148, 163, 184, 0.3); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+/* Layout */ .app-shell { position: relative; z-index: 1; display: flex;
+min-height: 100vh; } .sidebar { width: 265px; flex-shrink: 0; background:
+var(--card-bg); backdrop-filter: var(--blur); border-right: 1px solid
+var(--card-border); display: flex; flex-direction: column; position: sticky;
+top: 0; height: 100vh; transition: transform var(--anim-speed) ease;
+z-index: 40; } .brand-box { padding: 18px 18px 14px; border-bottom: 1px solid
+var(--card-border); display: flex; align-items: center; gap: 12px; } .brand-logo
+{ width: 42px; height: 42px; border-radius: 12px; background:
+linear-gradient(135deg, var(--accent), var(--accent-2)); display: grid;
+place-items: center; font-size: 1.35rem; box-shadow: 0 6px 20px
+var(--accent-glow); flex-shrink: 0; } .brand-title { font-weight: 800;
+font-size: 1rem; line-height: 1.2; } .brand-sub { font-size: 0.72rem; color:
+var(--text-muted); }
+
+.nav-scroll { flex: 1; overflow-y: auto; padding: 12px 10px; } .nav-group-label
+{ font-size: 0.68rem; text-transform: uppercase; letter-spacing: 1.2px; color:
+var(--text-muted); padding: 10px 12px 4px; font-weight: 700; } .nav-item {
+width: 100%; display: flex; align-items: center; gap: 11px; padding: 10px 13px;
+border-radius: 12px; border: none; background: transparent; color:
+var(--text-secondary); cursor: pointer; font-size: 0.88rem; font-weight: 500;
+text-align: left; transition: all var(--anim-speed) ease; margin-bottom: 2px; }
+.nav-item:hover { background: var(--card-bg-hover); color: var(--text-primary);
+transform: translateX(3px); } .nav-item.active { background:
+linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff;
+font-weight: 600; box-shadow: 0 6px 18px var(--accent-glow); } .nav-item
+.nav-icon { font-size: 1.1rem; width: 22px; text-align: center; } .nav-badge {
+margin-left: auto; font-size: 0.68rem; padding: 2px 7px; border-radius: 99px;
+background: rgba(255,255,255,0.14); font-weight: 700; }
+
+.sidebar-footer { padding: 12px; border-top: 1px solid var(--card-border);
+font-size: 0.72rem; color: var(--text-muted); text-align: center; }
+
+.main-area { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+
+/* Sticky Global Header */ .global-header { position: sticky; top: 0;
+z-index: 30; background: var(--card-bg); backdrop-filter: var(--blur);
+border-bottom: 1px solid var(--card-border); padding: 12px 24px; display: flex;
+align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+} .header-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.mobile-menu-btn { display: none; background: var(--card-bg); border: 1px solid
+var(--card-border); color: var(--text-primary); width: 38px; height: 38px;
+border-radius: 10px; font-size: 1.2rem; cursor: pointer; } .avatar-ring {
+width: 48px; height: 48px; border-radius: 50%; padding: 2px; background:
+linear-gradient(135deg, var(--accent), var(--accent-2)); flex-shrink: 0; cursor:
+pointer; } .avatar-img { width: 100%; height: 100%; border-radius: 50%;
+object-fit: cover; background: var(--bg-secondary); display: grid; place-items:
+center; font-size: 1.25rem; font-weight: 700; color: #fff; overflow: hidden; }
+.greeting-block h1 { font-size: 1.15rem; font-weight: 800; letter-spacing:
+-0.2px; } .quote-rotator { font-size: 0.78rem; color: var(--text-muted);
+font-style: italic; }
+
+.header-center { display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+} .clock-widget { display: flex; flex-direction: column; padding: 6px 14px;
+border-radius: 12px; background: rgba(255,255,255,0.04); border: 1px solid
+var(--card-border); } .clock-time { font-family: var(--font-mono);
+font-size: 0.98rem; font-weight: 700; color: var(--accent-3); } .clock-date {
+font-size: 0.74rem; color: var(--text-secondary); } .location-widget {
+font-size: 0.78rem; color: var(--text-secondary); cursor: pointer;
+padding: 6px 12px; border-radius: 12px; background: rgba(255,255,255,0.04);
+border: 1px solid var(--card-border); transition: 0.2s; } .location-widget:hover
+{ border-color: var(--accent); }
+
+.header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+
+/* Buttons & Inputs */ .btn { display: inline-flex; align-items: center;
+justify-content: center; gap: 7px; padding: 9px 15px; border-radius:
+var(--radius-sm); border: 1px solid var(--card-border); background:
+var(--card-bg); color: var(--text-primary); font-size: 0.84rem;
+font-weight: 600; cursor: pointer; transition: all var(--anim-speed) ease;
+text-decoration: none; } .btn:hover { background: var(--card-bg-hover);
+transform: translateY(-1px); } .btn-primary { background:
+linear-gradient(135deg, var(--accent), var(--accent-2)); border-color:
+transparent; color: #fff; box-shadow: 0 5px 16px var(--accent-glow); }
+.btn-primary:hover { filter: brightness(1.08); box-shadow: 0 8px 22px
+var(--accent-glow); } .btn-sm { padding: 6px 11px; font-size: 0.78rem; }
+.btn-danger { background: rgba(239,68,68,0.18); border-color:
+rgba(239,68,68,0.4); color: #fca5a5; } .btn-success { background:
+rgba(16,185,129,0.2); border-color: rgba(16,185,129,0.4); color: #6ee7b7; }
+
+input, select, textarea { width: 100%; padding: 10px 13px; border-radius:
+var(--radius-sm); border: 1px solid var(--card-border); background:
+rgba(0, 0, 0, 0.22); color: var(--text-primary); font-family: inherit;
+font-size: 0.88rem; outline: none; transition: border-color 0.2s; }
+[data-theme="minimal"] input, [data-theme="minimal"] select,
+[data-theme="minimal"] textarea { background: rgba(255, 255, 255, 0.9); }
+input:focus, select:focus, textarea:focus { border-color: var(--accent); } label
+{ display: block; font-size: 0.78rem; font-weight: 600; color:
+var(--text-secondary); margin-bottom: 5px; }
+
+/* Content & Cards */ .content-wrap { flex: 1; padding: 24px; max-width: 1480px;
+width: 100%; margin: 0 auto; } .page-section { display: none; animation: fadeIn
+var(--anim-speed) ease; } .page-section.active { display: block; } @keyframes
+fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1;
+transform: translateY(0); } }
+
+.section-header { display: flex; align-items: center; justify-content:
+space-between; flex-wrap: wrap; gap: 14px; margin-bottom: 20px; } .section-title
+{ font-size: 1.55rem; font-weight: 800; letter-spacing: -0.4px; } .section-sub {
+font-size: 0.85rem; color: var(--text-muted); }
+
+.grid { display: grid; gap: 18px; } .grid-2 { grid-template-columns:
+repeat(auto-fit, minmax(310px, 1fr)); } .grid-3 { grid-template-columns:
+repeat(auto-fit, minmax(240px, 1fr)); } .grid-4 { grid-template-columns:
+repeat(auto-fit, minmax(190px, 1fr)); }
+
+.card { background: var(--card-bg); backdrop-filter: var(--blur); border: 1px
+solid var(--card-border); border-radius: var(--radius); padding: 20px;
+box-shadow: var(--shadow); transition: transform var(--anim-speed) ease,
+border-color var(--anim-speed) ease; } .card:hover { border-color:
+rgba(255,255,255,0.22); } .card-title { font-size: 1.02rem; font-weight: 700;
+margin-bottom: 12px; display: flex; align-items: center; justify-content:
+space-between; gap: 8px; }
+
+.stat-card { background: var(--card-bg); backdrop-filter: var(--blur);
+border: 1px solid var(--card-border); border-radius: var(--radius);
+padding: 16px 18px; position: relative; overflow: hidden; } .stat-card::after {
+content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+.stat-label { font-size: 0.76rem; color: var(--text-muted); font-weight: 600;
+text-transform: uppercase; letter-spacing: 0.6px; } .stat-value {
+font-size: 1.75rem; font-weight: 800; margin: 4px 0; } .stat-meta {
+font-size: 0.75rem; color: var(--accent-3); }
+
+/* Progress Bar */ .progress-track { width: 100%; height: 10px;
+border-radius: 99px; background: rgba(255,255,255,0.08); overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 99px; background:
+linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+transition: width 0.5s ease; }
+
+/* Tags & Pills */ .pill { display: inline-flex; align-items: center; gap: 5px;
+padding: 4px 10px; border-radius: 99px; font-size: 0.74rem; font-weight: 600;
+background: rgba(255,255,255,0.08); border: 1px solid var(--card-border); }
+.pill-accent { background: var(--accent-glow); border-color: var(--accent);
+color: #fff; }
+
+/* Rich Text Editor */ .rte-toolbar { display: flex; flex-wrap: wrap; gap: 5px;
+padding: 8px; background: rgba(0,0,0,0.2); border: 1px solid var(--card-border);
+border-bottom: none; border-radius: var(--radius-sm) var(--radius-sm) 0 0; }
+.rte-btn { padding: 5px 9px; border-radius: 6px; border: 1px solid transparent;
+background: rgba(255,255,255,0.06); color: var(--text-primary); cursor: pointer;
+font-size: 0.8rem; font-weight: 600; } .rte-btn:hover { background:
+var(--accent); color: #fff; } .rte-editor { min-height: 240px;
+max-height: 520px; overflow-y: auto; padding: 16px; border: 1px solid
+var(--card-border); border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+background: rgba(0,0,0,0.18); outline: none; line-height: 1.65; }
+[data-theme="minimal"] .rte-editor { background: rgba(255,255,255,0.85); }
+.rte-editor blockquote { border-left: 3px solid var(--accent);
+padding-left: 12px; color: var(--text-secondary); margin: 8px 0; } .rte-editor
+pre { background: rgba(0,0,0,0.4); padding: 10px; border-radius: 8px;
+font-family: var(--font-mono); overflow-x: auto; } .rte-editor table {
+width: 100%; border-collapse: collapse; margin: 10px 0; } .rte-editor td,
+.rte-editor th { border: 1px solid var(--card-border); padding: 6px 10px; }
+
+/* Canvas Containers */ .canvas-box { width: 100%; position: relative;
+border-radius: var(--radius-sm); background: rgba(0,0,0,0.2); border: 1px solid
+var(--card-border); overflow: hidden; } canvas { display: block; width: 100%; }
+
+/* Heatmap */ .heatmap-grid { display: grid; grid-template-columns:
+repeat(53, 1fr); gap: 3px; overflow-x: auto; padding: 6px 0; } .heat-cell {
+width: 12px; height: 12px; border-radius: 3px; background:
+rgba(255,255,255,0.07); transition: transform 0.15s; } .heat-cell:hover {
+transform: scale(1.35); outline: 1px solid #fff; } .heat-1 { background:
+rgba(139, 92, 246, 0.35); } .heat-2 { background: rgba(139, 92, 246, 0.6); }
+.heat-3 { background: rgba(236, 72, 153, 0.78); } .heat-4 { background:
+var(--accent-3); }
+
+/* Modals & Overlays */ .modal-backdrop { position: fixed; inset: 0;
+z-index: 100; background: rgba(2, 4, 12, 0.78); backdrop-filter: blur(10px);
+display: none; align-items: center; justify-content: center; padding: 18px; }
+.modal-backdrop.open { display: flex; } .modal-card { width: 100%;
+max-width: 720px; max-height: 90vh; overflow-y: auto; background:
+var(--bg-secondary); border: 1px solid var(--card-border); border-radius:
+var(--radius); padding: 26px; box-shadow: 0 24px 70px rgba(0,0,0,0.65);
+animation: fadeIn 0.22s ease; } .modal-footer-copy { margin-top: 18px;
+padding-top: 12px; border-top: 1px solid var(--card-border); font-size: 0.72rem;
+color: var(--text-muted); text-align: center; }
+
+/* Global Footer */ .global-footer { padding: 16px 24px; border-top: 1px solid
+var(--card-border); background: var(--card-bg); backdrop-filter: var(--blur);
+display: flex; flex-wrap: wrap; align-items: center; justify-content:
+space-between; gap: 10px; font-size: 0.78rem; color: var(--text-muted); }
+
+/* Toast */ .toast-container { position: fixed; bottom: 24px; right: 24px;
+z-index: 200; display: flex; flex-direction: column; gap: 10px; } .toast {
+padding: 12px 18px; border-radius: 12px; background: var(--bg-secondary);
+border: 1px solid var(--accent); color: var(--text-primary);
+box-shadow: 0 10px 30px rgba(0,0,0,0.5); font-size: 0.85rem; font-weight: 600;
+animation: fadeIn 0.25s ease; }
+
+/* Lock Screen & Onboarding */ .fullscreen-overlay { position: fixed; inset: 0;
+z-index: 150; background: var(--bg-primary); background-image:
+var(--bg-gradient); display: none; align-items: center; justify-content: center;
+padding: 20px; overflow-y: auto; } .fullscreen-overlay.open { display: flex; }
+
+.step-dots { display: flex; gap: 8px; justify-content: center;
+margin-bottom: 18px; } .step-dot { width: 28px; height: 6px;
+border-radius: 99px; background: rgba(255,255,255,0.15); } .step-dot.active {
+background: linear-gradient(90deg, var(--accent), var(--accent-2)); width: 44px;
+}
+
+/* Print / Legacy Book */ @media print { .sidebar, .global-header,
+.global-footer, .no-print { display: none !important; } body { background: #fff
+!important; color: #000 !important; } .card { border: 1px solid #ccc !important;
+box-shadow: none !important; break-inside: avoid; } }
+
+/* Responsive */ @media (max-width: 980px) { .sidebar { position: fixed;
+left: 0; top: 0; transform: translateX(-100%); } .sidebar.open { transform:
+translateX(0); } .mobile-menu-btn { display: grid; place-items: center; }
+.header-center { display: none; } } 
+
+  <div class="nav-group-label">Memories & Legacy</div>
+  <button class="nav-item" data-page="memoryvault"><span class="nav-icon">🏛️</span>Memory Vault™</button>
+  <button class="nav-item" data-page="futureself"><span class="nav-icon">⏳</span>Future Self™</button>
+  <button class="nav-item" data-page="legacybook"><span class="nav-icon">📖</span>Legacy Book™</button>
+
+  <div class="nav-group-label">Growth & Wellness</div>
+  <button class="nav-item" data-page="mood"><span class="nav-icon">🎭</span>Mood & Emotions</button>
+  <button class="nav-item" data-page="habits"><span class="nav-icon">🔥</span>Habits & Wellness</button>
+  <button class="nav-item" data-page="gamification"><span class="nav-icon">🏆</span>XP & 200+ Badges</button>
+
+  <div class="nav-group-label">Intelligence</div>
+  <button class="nav-item" data-page="calendar"><span class="nav-icon">📅</span>Calendar & Heatmap</button>
+  <button class="nav-item" data-page="analytics"><span class="nav-icon">📊</span>Analytics & Reports</button>
+  <button class="nav-item" data-page="aiinsights"><span class="nav-icon">✨</span>AI Life Insights</button>
+
+  <div class="nav-group-label">System</div>
+  <button class="nav-item" data-page="settings"><span class="nav-icon">⚙️</span>Settings & Security</button>
+  <button class="nav-item" data-page="about"><span class="nav-icon">💎</span>About & Guide</button>
+</nav>
+<div class="sidebar-footer">
+  <div>© Copyright 2026 Subin Khullar.</div>
+  <div>All rights reserved.</div>
+</div>
+
+  <div class="header-center">
+    <div class="clock-widget">
+      <div class="clock-time" id="liveTime">12:00:00 PM</div>
+      <div class="clock-date" id="liveDate">Wednesday, 09 December 2026</div>
+    </div>
+    <div class="location-widget" id="locationBadge" onclick="App.openLocationModal()" title="Click to update location">
+      📍 <span id="headerLocation">Gurugram, Haryana, India</span><br>
+      <small id="headerTimezone">GMT+05:30</small>
+    </div>
+  </div>
+
+  <div class="header-actions">
+    <button class="btn btn-sm" onclick="App.openSearchModal()" title="Global Search (Ctrl+K)">🔍 Search</button>
+    <button class="btn btn-sm btn-primary" onclick="App.navigate('journals'); JournalEngine.newEntry();">+ Write</button>
+    <button class="btn btn-sm" id="installAppBtn" onclick="PWAEngine.promptInstall()">📲 INSTALL APP</button>
+    <button class="btn btn-sm" onclick="SecurityEngine.lockApp()" title="Lock App">🔒</button>
+  </div>
+</header>
+
+<!-- Pages Container -->
+<main class="content-wrap">
+
+  <!-- 1. DASHBOARD -->
+  <section class="page-section active" id="page-dashboard">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Life Operating System Dashboard</h2>
+        <p class="section-sub">Your unified command center for memory, reflection, habits, and personal intelligence.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <span class="pill pill-accent" id="dashLevelPill">Level 1 • Initiate</span>
+        <span class="pill" id="dashStreakPill">🔥 0 Day Streak</span>
+      </div>
+    </div>
+
+    <div class="grid grid-4" style="margin-bottom:18px;">
+      <div class="stat-card">
+        <div class="stat-label">Life Score</div>
+        <div class="stat-value" id="scoreLife">82</div>
+        <div class="stat-meta">Composite Index / 100</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Growth Score</div>
+        <div class="stat-value" id="scoreGrowth">78</div>
+        <div class="stat-meta">Learning & Second Brain</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Wellness Score</div>
+        <div class="stat-value" id="scoreWellness">85</div>
+        <div class="stat-meta">Sleep, Water & Mood</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Consistency Score</div>
+        <div class="stat-value" id="scoreConsistency">80</div>
+        <div class="stat-meta">Habits & Journaling</div>
+      </div>
+    </div>
+
+    <div class="grid grid-4" style="margin-bottom:18px;">
+      <div class="stat-card">
+        <div class="stat-label">Today's Journals</div>
+        <div class="stat-value" id="dashTodayJournals">0</div>
+        <div class="stat-meta" id="dashTotalJournals">0 total entries</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Reflection Score</div>
+        <div class="stat-value" id="scoreReflection">84</div>
+        <div class="stat-meta">Depth & Gratitude</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Learning Score</div>
+        <div class="stat-value" id="scoreLearning">79</div>
+        <div class="stat-meta" id="dashTotalNotes">0 Second Brain notes</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">XP Progress</div>
+        <div class="stat-value" id="dashXP">0 XP</div>
+        <div class="progress-track" style="margin-top:6px;"><div class="progress-fill" id="dashXPBar" style="width:10%"></div></div>
+      </div>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <div class="card-title">
+          <span>📈 14-Day Life & Mood Pulse</span>
+          <button class="btn btn-sm" onclick="App.navigate('analytics')">Full Analytics</button>
+        </div>
+        <div class="canvas-box"><canvas id="dashChart" height="220"></canvas></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>🔥 Today's Habits & Quick Log</span>
+          <button class="btn btn-sm" onclick="App.navigate('habits')">Manage</button>
+        </div>
+        <div id="dashHabitList" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:18px;">
+      <div class="card">
+        <div class="card-title">
+          <span>✍️ Recent Journal Entries</span>
+          <button class="btn btn-sm" onclick="App.navigate('journals')">View All</button>
+        </div>
+        <div id="dashRecentJournals" style="display:flex;flex-direction:column;gap:10px;"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>🎭 Mood & Wellness Snapshot</span>
+          <button class="btn btn-sm" onclick="App.navigate('mood')">Log Mood</button>
+        </div>
+        <div id="dashMoodSummary"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. JOURNALS -->
+  <section class="page-section" id="page-journals">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Multimedia Journal Studio</h2>
+        <p class="section-sub">Auto-saving rich text, media attachments, checklists, mood & location metadata.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="JournalEngine.newEntry()">+ New Journal Entry</button>
+        <select id="journalTypeFilter" style="width:auto;" onchange="JournalEngine.renderList()">
+          <option value="all">All Journal Types</option>
+          <option>Daily Journal</option>
+          <option>Weekly Journal</option>
+          <option>Monthly Journal</option>
+          <option>Annual Review</option>
+          <option>Gratitude Journal</option>
+          <option>Dream Journal</option>
+          <option>Relationship Journal</option>
+          <option>Travel Journal</option>
+          <option>Project Journal</option>
+          <option>Health Journal</option>
+          <option>Custom</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid" style="grid-template-columns: 320px 1fr;">
+      <div class="card" style="max-height:760px;overflow-y:auto;">
+        <div class="card-title"><span>📚 Entries</span><span id="journalSaveStatus" class="pill">Saved</span></div>
+        <input type="text" id="journalSearchInput" placeholder="Filter entries..." oninput="JournalEngine.renderList()" style="margin-bottom:12px;">
+        <div id="journalList" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+
+      <div class="card">
+        <div class="grid grid-3" style="margin-bottom:12px;">
+          <div>
+            <label>Entry Title</label>
+            <input type="text" id="jTitle" placeholder="Today's breakthrough..." oninput="JournalEngine.scheduleAutosave()">
+          </div>
+          <div>
+            <label>Journal Type</label>
+            <select id="jType" onchange="JournalEngine.scheduleAutosave()">
+              <option>Daily Journal</option>
+              <option>Weekly Journal</option>
+              <option>Monthly Journal</option>
+              <option>Annual Review</option>
+              <option>Gratitude Journal</option>
+              <option>Dream Journal</option>
+              <option>Relationship Journal</option>
+              <option>Travel Journal</option>
+              <option>Project Journal</option>
+              <option>Health Journal</option>
+              <option>Custom</option>
+            </select>
+          </div>
+          <div>
+            <label>Mood & Weather</label>
+            <div style="display:flex;gap:6px;">
+              <select id="jMood" onchange="JournalEngine.scheduleAutosave()">
+                <option value="😊 Happy">😊 Happy</option>
+                <option value="🤩 Inspired">🤩 Inspired</option>
+                <option value="😌 Calm">😌 Calm</option>
+                <option value="🤔 Reflective">🤔 Reflective</option>
+                <option value="😴 Tired">😴 Tired</option>
+                <option value="😰 Stressed">😰 Stressed</option>
+                <option value="😢 Sad">😢 Sad</option>
+              </select>
+              <input type="text" id="jWeather" placeholder="☀️ 24°C" style="width:90px;" oninput="JournalEngine.scheduleAutosave()">
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-3" style="margin-bottom:12px;">
+          <div>
+            <label>Tags (comma separated)</label>
+            <input type="text" id="jTags" placeholder="growth, family, ideas" oninput="JournalEngine.scheduleAutosave()">
+          </div>
+          <div>
+            <label>Location</label>
+            <input type="text" id="jLocation" placeholder="Gurugram, India" oninput="JournalEngine.scheduleAutosave()">
+          </div>
+          <div>
+            <label>Reference URL</label>
+            <input type="url" id="jUrl" placeholder="https://..." oninput="JournalEngine.scheduleAutosave()">
+          </div>
+        </div>
+
+        <!-- Rich Text Toolbar -->
+        <div class="rte-toolbar">
+          <button class="rte-btn" onclick="JournalEngine.exec('formatBlock','H2')">H2</button>
+          <button class="rte-btn" onclick="JournalEngine.exec('formatBlock','H3')">H3</button>
+          <button class="rte-btn" onclick="JournalEngine.exec('bold')"><b>B</b></button>
+          <button class="rte-btn" onclick="JournalEngine.exec('italic')"><i>I</i></button>
+          <button class="rte-btn" onclick="JournalEngine.exec('underline')"><u>U</u></button>
+          <button class="rte-btn" onclick="JournalEngine.exec('insertUnorderedList')">• List</button>
+          <button class="rte-btn" onclick="JournalEngine.exec('insertOrderedList')">1. List</button>
+          <button class="rte-btn" onclick="JournalEngine.exec('formatBlock','BLOCKQUOTE')">❝ Quote</button>
+          <button class="rte-btn" onclick="JournalEngine.insertCode()">&lt;/&gt; Code</button>
+          <button class="rte-btn" onclick="JournalEngine.insertTable()">⊞ Table</button>
+          <button class="rte-btn" onclick="JournalEngine.insertChecklist()">☑️ Task</button>
+          <button class="rte-btn" onclick="JournalEngine.insertEmoji()">🎉 Emoji</button>
+          <label class="rte-btn" style="margin:0;cursor:pointer;">🖼️ Media<input type="file" id="jMediaUpload" accept="image/*,video/*,audio/*" multiple style="display:none;" onchange="JournalEngine.handleMedia(event)"></label>
+          <button class="rte-btn" id="audioRecBtn" onclick="JournalEngine.toggleAudioRecord()">🎙️ Record</button>
+        </div>
+        <div class="rte-editor" id="jContent" contenteditable="true" oninput="JournalEngine.scheduleAutosave()"></div>
+
+        <div id="jMediaPreview" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;"></div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;flex-wrap:wrap;gap:10px;">
+          <div style="display:flex;gap:8px;align-items:center;">
+            <label style="display:inline-flex;align-items:center;gap:6px;margin:0;cursor:pointer;">
+              <input type="checkbox" id="jMilestone" style="width:auto;" onchange="JournalEngine.scheduleAutosave()"> ⭐ Mark as Milestone Memory
+            </label>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-danger btn-sm" onclick="JournalEngine.deleteCurrent()">🗑️ Delete</button>
+            <button class="btn btn-primary" onclick="JournalEngine.saveCurrent(true)">💾 Save Entry</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SECOND BRAIN -->
+  <section class="page-section" id="page-secondbrain">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Second Brain & Knowledge Hub</h2>
+        <p class="section-sub">Use [[Note Title]] syntax to automatically create bidirectional backlinks and knowledge graphs.</p>
+      </div>
+      <button class="btn btn-primary" onclick="SecondBrainEngine.newNote()">+ New Knowledge Note</button>
+    </div>
+
+    <div class="grid" style="grid-template-columns: 310px 1fr;">
+      <div class="card" style="max-height:740px;overflow-y:auto;">
+        <div class="card-title"><span>🗂️ Collections</span></div>
+        <select id="sbCategoryFilter" style="margin-bottom:10px;" onchange="SecondBrainEngine.renderList()">
+          <option value="all">All Types</option>
+          <option>Note</option>
+          <option>Idea</option>
+          <option>Quote</option>
+          <option>Insight</option>
+          <option>Learning</option>
+          <option>Research Note</option>
+          <option>Book Note</option>
+          <option>Meeting Note</option>
+          <option>Brain Dump</option>
+        </select>
+        <input type="text" id="sbSearch" placeholder="Search Second Brain..." oninput="SecondBrainEngine.renderList()" style="margin-bottom:12px;">
+        <div id="sbList" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+
+      <div class="card">
+        <div class="grid grid-3" style="margin-bottom:12px;">
+          <div>
+            <label>Title</label>
+            <input type="text" id="sbTitle" placeholder="Atomic Habits Summary">
+          </div>
+          <div>
+            <label>Knowledge Type</label>
+            <select id="sbType">
+              <option>Note</option>
+              <option>Idea</option>
+              <option>Quote</option>
+              <option>Insight</option>
+              <option>Learning</option>
+              <option>Research Note</option>
+              <option>Book Note</option>
+              <option>Meeting Note</option>
+              <option>Brain Dump</option>
+            </select>
+          </div>
+          <div>
+            <label>Collection / Folder</label>
+            <input type="text" id="sbCollection" placeholder="Personal Growth">
+          </div>
+        </div>
+        <div style="margin-bottom:12px;">
+          <label>Tags (comma separated)</label>
+          <input type="text" id="sbTags" placeholder="psychology, systems, productivity">
+        </div>
+        <div style="margin-bottom:12px;">
+          <label>Content (link notes with [[Note Title]])</label>
+          <textarea id="sbContent" rows="11" placeholder="Write insights, quotes, book highlights, or link to [[Morning Routine]]..."></textarea>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <div id="sbBacklinks" style="font-size:0.8rem;color:var(--text-secondary);"></div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-danger btn-sm" onclick="SecondBrainEngine.deleteCurrent()">🗑️ Delete</button>
+            <button class="btn btn-primary" onclick="SecondBrainEngine.saveCurrent()">💾 Save Knowledge</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. LIFE GRAPH™ -->
+  <section class="page-section" id="page-lifegraph">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">LIFE GRAPH™ — Personal Intelligence Layer</h2>
+        <p class="section-sub">"The world's first Life Graph-powered journaling and second-brain platform." Interactive network of memories, goals, notes, habits & emotions.</p>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-sm" onclick="LifeGraphEngine.rebuild()">🔄 Rebuild Network</button>
+        <button class="btn btn-sm" onclick="LifeGraphEngine.resetView()">🎯 Center Graph</button>
+      </div>
+    </div>
+    <div class="grid" style="grid-template-columns: 1fr 300px;">
+      <div class="card" style="padding:10px;">
+        <div class="canvas-box"><canvas id="lifeGraphCanvas" height="540"></canvas></div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;padding:10px 6px 2px;font-size:0.78rem;">
+          <span class="pill">🟣 Journals</span>
+          <span class="pill">🔵 Second Brain</span>
+          <span class="pill">🟢 Habits</span>
+          <span class="pill">🟡 Goals & Milestones</span>
+          <span class="pill">🩷 Emotions & Tags</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">🔍 Node Inspector</div>
+        <div id="graphInspector" style="font-size:0.85rem;color:var(--text-secondary);">
+          Click any node in the Life Graph™ to inspect its relationships, connections, and personal intelligence context.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. LIFE DNA™ -->
+  <section class="page-section" id="page-lifedna">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">LIFE DNA™ — Behavioral & Personality Blueprint</h2>
+        <p class="section-sub">Proprietary multi-dimensional analysis of your journals, habits, moods, goals, and wellness.</p>
+      </div>
+      <button class="btn btn-primary" onclick="AnalyticsEngine.renderLifeDNA()">🧬 Recalculate Life DNA™</button>
+    </div>
+    <div class="grid grid-2">
+      <div class="card">
+        <div class="card-title">🕸️ Life DNA™ Radar Profile</div>
+        <div class="canvas-box"><canvas id="lifeDnaCanvas" height="340"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title">🧬 Your Life Archetype</div>
+        <div id="lifeDnaSummary"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. MEMORY VAULT™ -->
+  <section class="page-section" id="page-memoryvault">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">MEMORY VAULT™ — Lifelong Archive</h2>
+        <p class="section-sub">Best days, milestone moments, happiest memories, and visual timeline.</p>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-sm" onclick="MemoryVaultEngine.setFilter('all')">All</button>
+        <button class="btn btn-sm" onclick="MemoryVaultEngine.setFilter('milestone')">⭐ Milestones</button>
+        <button class="btn btn-sm" onclick="MemoryVaultEngine.setFilter('happy')">😊 Happiest Days</button>
+        <button class="btn btn-sm" onclick="MemoryVaultEngine.setFilter('media')">🖼️ Media</button>
+      </div>
+    </div>
+    <div class="grid grid-3" id="memoryVaultGrid"></div>
+  </section>
+
+  <!-- 7. FUTURE SELF™ -->
+  <section class="page-section" id="page-futureself">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">FUTURE SELF™ — Time-Locked Letters</h2>
+        <p class="section-sub">Send encrypted time-capsule messages to your future self that unlock automatically on your chosen date & time.</p>
+      </div>
+    </div>
+    <div class="grid grid-2">
+      <div class="card">
+        <div class="card-title">✉️ Seal a Message to Future Self</div>
+        <div style="margin-bottom:10px;">
+          <label>Letter Title</label>
+          <input type="text" id="fsTitle" placeholder="To Me, One Year From Today">
+        </div>
+        <div class="grid grid-2" style="margin-bottom:10px;">
+          <div><label>Unlock Date</label><input type="date" id="fsDate"></div>
+          <div><label>Unlock Time</label><input type="time" id="fsTime" value="09:00"></div>
+        </div>
+        <div style="margin-bottom:12px;">
+          <label>Your Message</label>
+          <textarea id="fsMessage" rows="6" placeholder="Dear Future Me, remember why you started..."></textarea>
+        </div>
+        <button class="btn btn-primary" onclick="FutureSelfEngine.create()">⏳ Seal Time Capsule</button>
+      </div>
+      <div class="card">
+        <div class="card-title">🔐 Time Capsules</div>
+        <div id="fsList" style="display:flex;flex-direction:column;gap:10px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. LEGACY BOOK™ -->
+  <section class="page-section" id="page-legacybook">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">LEGACY BOOK™ — Digital Legacy Creator</h2>
+        <p class="section-sub">Turn your life into a beautifully preserved digital legacy. Generate printable PDF memory books.</p>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-primary" onclick="LegacyBookEngine.printPDF()">🖨️ Print / Save as PDF Book</button>
+      </div>
+    </div>
+    <div class="card" id="legacyBookPreview"></div>
+  </section>
+
+  <!-- 9. MOOD & EMOTIONS -->
+  <section class="page-section" id="page-mood">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Mood & Emotional Intelligence</h2>
+        <p class="section-sub">Track Mood, Happiness, Energy, Stress, Anxiety, Motivation & Productivity.</p>
+      </div>
+    </div>
+    <div class="grid grid-2">
+      <div class="card">
+        <div class="card-title">🎡 Interactive Mood Wheel & Check-In</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;" id="moodWheelBtns"></div>
+        <div class="grid grid-2" style="gap:10px;">
+          <div><label>Happiness (<span id="valHappy">8</span>/10)</label><input type="range" min="1" max="10" value="8" id="mHappy" oninput="document.getElementById('valHappy').textContent=this.value"></div>
+          <div><label>Energy (<span id="valEnergy">7</span>/10)</label><input type="range" min="1" max="10" value="7" id="mEnergy" oninput="document.getElementById('valEnergy').textContent=this.value"></div>
+          <div><label>Stress (<span id="valStress">3</span>/10)</label><input type="range" min="1" max="10" value="3" id="mStress" oninput="document.getElementById('valStress').textContent=this.value"></div>
+          <div><label>Anxiety (<span id="valAnxiety">2</span>/10)</label><input type="range" min="1" max="10" value="2" id="mAnxiety" oninput="document.getElementById('valAnxiety').textContent=this.value"></div>
+          <div><label>Motivation (<span id="valMotiv">8</span>/10)</label><input type="range" min="1" max="10" value="8" id="mMotiv" oninput="document.getElementById('valMotiv').textContent=this.value"></div>
+          <div><label>Productivity (<span id="valProd">8</span>/10)</label><input type="range" min="1" max="10" value="8" id="mProd" oninput="document.getElementById('valProd').textContent=this.value"></div>
+        </div>
+        <div style="margin-top:10px;">
+          <label>Emotional Note</label>
+          <input type="text" id="mNote" placeholder="What triggered this emotional state?">
+        </div>
+        <button class="btn btn-primary" style="margin-top:12px;" onclick="MoodEngine.logMood()">💾 Log Emotional State (+15 XP)</button>
+      </div>
+      <div class="card">
+        <div class="card-title">📊 Mood Trends & History</div>
+        <div class="canvas-box" style="margin-bottom:12px;"><canvas id="moodChart" height="200"></canvas></div>
+        <div id="moodHistoryList" style="max-height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. HABITS & WELLNESS -->
+  <section class="page-section" id="page-habits">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Habits & Health/Wellness OS</h2>
+        <p class="section-sub">Build unbreakable streaks and track Steps, Sleep, Water, Calories, Exercise, Weight, Meditation & Reading.</p>
+      </div>
+      <button class="btn btn-primary" onclick="HabitEngine.addCustomPrompt()">+ Custom Habit</button>
+    </div>
+    <div class="grid grid-2">
+      <div class="card">
+        <div class="card-title">🔥 Daily Habit Tracker</div>
+        <div id="habitListFull" style="display:flex;flex-direction:column;gap:10px;"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">💪 Health & Wellness Metrics (Today)</div>
+        <div class="grid grid-2" style="gap:10px;">
+          <div><label>Steps</label><input type="number" id="wSteps" value="6500"></div>
+          <div><label>Sleep Hours</label><input type="number" step="0.5" id="wSleep" value="7.5"></div>
+          <div><label>Water Intake (Glasses)</label><input type="number" id="wWater" value="8"></div>
+          <div><label>Calories Burned</label><input type="number" id="wCalories" value="420"></div>
+          <div><label>Exercise Minutes</label><input type="number" id="wExercise" value="35"></div>
+          <div><label>Weight (kg)</label><input type="number" step="0.1" id="wWeight" value="70"></div>
+          <div><label>Meditation (mins)</label><input type="number" id="wMeditation" value="15"></div>
+          <div><label>Reading Time (mins)</label><input type="number" id="wReading" value="30"></div>
+        </div>
+        <button class="btn btn-primary" style="margin-top:14px;" onclick="WellnessEngine.saveToday()">💾 Save Wellness Log (+20 XP)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. GAMIFICATION (1-500 LEVELS & 200+ ACHIEVEMENTS) -->
+  <section class="page-section" id="page-gamification">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Gamification Engine (Levels 1–500)</h2>
+        <p class="section-sub">216+ Achievements across 8 mastery categories. Earn XP from journaling, habits, reflection & learning.</p>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:18px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <div>
+          <div style="font-size:1.4rem;font-weight:800;" id="gamiLevelTitle">Level 1 — Life Initiate</div>
+          <div style="font-size:0.85rem;color:var(--text-muted);" id="gamiXpText">0 / 100 XP to next level</div>
+        </div>
+        <div class="pill pill-accent" id="gamiBadgeCount">0 / 216 Unlocked</div>
+      </div>
+      <div class="progress-track" style="height:14px;margin-top:12px;">
+        <div class="progress-fill" id="gamiXpBar" style="width:5%"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>🏅 Achievement Gallery (216 Badges)</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <select id="achCatFilter" style="width:auto;" onchange="GamificationEngine.renderGallery()">
+            <option value="all">All 8 Categories</option>
+            <option>Writing Warrior</option>
+            <option>Reflection Master</option>
+            <option>Growth Champion</option>
+            <option>Habit Hero</option>
+            <option>Life Explorer</option>
+            <option>Memory Guardian</option>
+            <option>Knowledge Architect</option>
+            <option>Consistency King</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid grid-4" id="achievementGrid" style="max-height:540px;overflow-y:auto;"></div>
+    </div>
+  </section>
+
+  <!-- 12. CALENDAR & HEATMAP -->
+  <section class="page-section" id="page-calendar">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Life Calendar & Activity Heatmap</h2>
+        <p class="section-sub">GitHub-style 365-day activity heatmap, Monthly Journal, Mood & Habit calendar.</p>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:18px;">
+      <div class="card-title">🟩 365-Day Life Activity Heatmap</div>
+      <div class="heatmap-grid" id="activityHeatmap"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">
+        <span id="calMonthLabel">December 2026</span>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-sm" onclick="CalendarEngine.changeMonth(-1)">◀</button>
+          <button class="btn btn-sm" onclick="CalendarEngine.changeMonth(1)">▶</button>
+        </div>
+      </div>
+      <div class="grid" style="grid-template-columns:repeat(7,1fr);gap:8px;" id="calendarGrid"></div>
+    </div>
+  </section>
+
+  <!-- 13. ANALYTICS & REPORTS -->
+  <section class="page-section" id="page-analytics">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Life Analytics & Reporting Engine</h2>
+        <p class="section-sub">Generate Wellness, Mood, Habit, Growth & Reflection reports. Export as JSON, CSV, or Print/PDF.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-sm" onclick="ExportEngine.exportJSON()">⬇️ Export JSON</button>
+        <button class="btn btn-sm" onclick="ExportEngine.exportCSV()">⬇️ Export CSV</button>
+        <button class="btn btn-sm btn-primary" onclick="window.print()">📄 Export PDF Report</button>
+      </div>
+    </div>
+    <div class="grid grid-2">
+      <div class="card">
+        <div class="card-title">📊 Journal & Note Activity</div>
+        <div class="canvas-box"><canvas id="analyticsBarCanvas" height="240"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title">📋 Comprehensive Life Report</div>
+        <div id="lifeReportSummary"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14. AI LIFE INSIGHTS -->
+  <section class="page-section" id="page-aiinsights">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">✨ AI-Ready Personal Intelligence</h2>
+        <p class="section-sub">Local heuristic & AI-ready architecture for summaries, weekly reviews, sentiment & goal recommendations.</p>
+      </div>
+      <button class="btn btn-primary" onclick="AIEngine.generateInsights()">✨ Run Deep Analysis</button>
+    </div>
+    <div class="grid grid-2" id="aiInsightsGrid"></div>
+  </section>
+
+  <!-- 15. SETTINGS & SECURITY -->
+  <section class="page-section" id="page-settings">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Settings, Themes, Notifications & Security</h2>
+        <p class="section-sub">Customize your Life OS, configure offline backups, PIN lock, reminders, and accessibility.</p>
+      </div>
+    </div>
+    <div class="grid grid-2">
+      <div class="card">
+        <div class="card-title">🎨 Theme & Visual Customizer</div>
+        <label>Built-in Themes</label>
+        <select id="sTheme" onchange="ThemeEngine.setTheme(this.value)" style="margin-bottom:10px;">
+          <option value="cosmic">Cosmic Universe</option>
+          <option value="ocean">Deep Ocean</option>
+          <option value="forest">Emerald Forest</option>
+          <option value="sunset">Golden Sunset</option>
+          <option value="royal">Royal Gold</option>
+          <option value="cyberpunk">Cyberpunk Neon</option>
+          <option value="minimal">Minimal White</option>
+          <option value="amoled">AMOLED Black</option>
+        </select>
+        <div class="grid grid-2" style="gap:10px;margin-bottom:10px;">
+          <div><label>Accent Color</label><input type="color" id="sAccent" value="#8b5cf6" onchange="ThemeEngine.setCustomVar('--accent', this.value)"></div>
+          <div><label>Card Style</label>
+            <select id="sCardStyle" onchange="ThemeEngine.setCardStyle(this.value)">
+              <option value="glass">Glassmorphism</option>
+              <option value="neumorph">Neumorphism</option>
+              <option value="solid">Solid Minimal</option>
+            </select>
+          </div>
+          <div><label>Font Size Scale</label>
+            <select id="sFontScale" onchange="ThemeEngine.setFontScale(this.value)">
+              <option value="0.9">Compact</option>
+              <option value="1" selected>Default</option>
+              <option value="1.15">Large (Accessible)</option>
+              <option value="1.3">Extra Large</option>
+            </select>
+          </div>
+          <div><label>High Contrast</label>
+            <select id="sContrast" onchange="ThemeEngine.setContrast(this.value)">
+              <option value="normal">Standard</option>
+              <option value="high">High Contrast</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🔒 Security & App Lock</div>
+        <label>Set 4-Digit PIN Lock (leave blank to disable)</label>
+        <div style="display:flex;gap:8px;margin-bottom:14px;">
+          <input type="password" id="sPin" maxlength="6" placeholder="e.g. 1234">
+          <button class="btn btn-primary" onclick="SecurityEngine.savePin()">Save PIN</button>
+        </div>
+        <div class="card-title">🔔 Notification Reminders</div>
+        <div style="display:flex;gap:8px;margin-bottom:10px;">
+          <input type="time" id="remTime" value="20:00">
+          <input type="text" id="remLabel" placeholder="Evening Reflection">
+          <button class="btn btn-sm btn-primary" onclick="NotificationEngine.addReminder()">+ Add</button>
+        </div>
+        <div id="reminderList" style="display:flex;flex-direction:column;gap:6px;"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">👤 Profile Editor</div>
+        <div class="grid grid-2" style="gap:10px;">
+          <div><label>Full Name</label><input type="text" id="pFullName"></div>
+          <div><label>Display Name</label><input type="text" id="pDisplayName"></div>
+          <div><label>Occupation</label><input type="text" id="pOccupation"></div>
+          <div><label>Life Goals</label><input type="text" id="pGoals"></div>
+        </div>
+        <button class="btn btn-primary" style="margin-top:12px;" onclick="App.saveProfileFromSettings()">💾 Update Profile</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">💾 Offline Backup & Data Management</div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <button class="btn btn-primary" onclick="ExportEngine.exportJSON()">⬇️ Full JSON Backup</button>
+          <label class="btn" style="margin:0;cursor:pointer;">⬆️ Restore JSON<input type="file" accept=".json" style="display:none;" onchange="ExportEngine.importJSON(event)"></label>
+          <button class="btn btn-danger" onclick="App.resetProfileConfirm()">⚠️ Reset App Data</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 16. ABOUT & GUIDE -->
+  <section class="page-section" id="page-about">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">About Dear Diary 🎉☺️</h2>
+        <p class="section-sub">Complete Product Guide, Life Graph™ Architecture, Gamification Roadmap & Creator Profile</p>
+      </div>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <div class="card-title">🚀 Product Introduction</div>
+        <p style="margin-bottom:10px;"><strong>Dear Diary: The Daily Journal and Second Brain App by Subin Khullar 🎉☺️</strong></p>
+        <p style="color:var(--text-secondary);font-size:0.9rem;">
+          This is not merely a journaling application. It is your unified <strong>Journal, Second Brain, Knowledge Hub, Memory Vault, Life Analytics Platform, and Personal Growth Engine</strong>—engineered to help you understand, remember, improve, analyze, and preserve your entire life completely offline.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">👨‍💻 Creator Profile</div>
+        <p style="font-size:1.05rem;font-weight:800;">Subin Khullar</p>
+        <p style="color:var(--accent-3);font-size:0.85rem;margin-bottom:8px;">Author. Technologist. Innovator. Creator.</p>
+        <p style="color:var(--text-secondary);font-size:0.88rem;">
+          Created with a vision to build the world's most intelligent, privacy-first, offline-capable Life Operating System—turning daily reflections into a living digital legacy.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🕸️ Life Graph™ & Gamification Guide</div>
+        <p style="color:var(--text-secondary);font-size:0.86rem;margin-bottom:10px;">
+          <strong>Life Graph™</strong> automatically connects your memories, journal entries, goals, ideas, people, places, habits, and emotions into an interactive personal intelligence network.
+        </p>
+        <p style="color:var(--text-secondary);font-size:0.86rem;">
+          <strong>Gamification (Levels 1–500):</strong> Earn XP for every journal (+30 XP), Second Brain note (+25 XP), mood check-in (+15 XP), and habit completion (+20 XP). Unlock 216+ achievements across 8 mastery categories.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📊 Version, Privacy & Live Diagnostics</div>
+        <div id="aboutDiagnostics" style="font-size:0.86rem;color:var(--text-secondary);line-height:1.8;"></div>
+        <p style="margin-top:8px;font-size:0.82rem;color:var(--success);">🔒 100% Offline-First Privacy: You own 100% of your data. Zero external servers.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:18px;">
+      <div class="card-title">🗺️ Complete Feature Guide & Product Roadmap</div>
+      <div class="grid grid-3" style="font-size:0.84rem;color:var(--text-secondary);">
+        <div><strong>✍️ Multimedia Journaling:</strong> 11 journal types, rich text, audio/image/video, auto-save.</div>
+        <div><strong>🧠 Second Brain:</strong> [[Backlinks]], collections, ideas, book & research notes.</div>
+        <div><strong>🧬 Life DNA™ & Vault:</strong> Radar personality snapshot, milestone gallery, Future Self™ letters.</div>
+        <div><strong>📖 Legacy Book™:</strong> Print-ready PDF life books with stats and memories.</div>
+        <div><strong>🎭 Mood & Habits:</strong> 7-axis emotional tracker, streaks, 8 wellness metrics.</div>
+        <div><strong>🔮 Future Roadmap:</strong> AI Companion, Smart Memory Recall, Voice Journal AI, Wearable Sync.</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:18px;">
+      <div class="card-title">❓ Searchable Help Center & FAQ</div>
+      <input type="text" id="faqSearch" placeholder="Search FAQ..." oninput="App.renderFAQ()" style="margin-bottom:12px;">
+      <div id="faqList" style="display:flex;flex-direction:column;gap:10px;"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Global Persistent Footer -->
+<footer class="global-footer">
+  <div><strong>Dear Diary: The Daily Journal and Second Brain App by Subin Khullar 🎉☺️</strong> • v2.0.26 (Build 20261209)</div>
+  <div>© Copyright 2026 Subin Khullar. All rights reserved.</div>
+</footer>
+
+function insertTable() { exec('insertHTML', 'ItemNotes1...'); } function
+insertChecklist() { exec('insertHTML', ' Action item'); } function insertEmoji()
+{ const emojis = ['🎉', '☺️', '✨', '🔥', '💡', '❤️', '🙏', '🚀', '🌟', '🌿'];
+exec('insertText', emojis[Math.floor(Math.random() * emojis.length)] + ' '); }
+
+function handleMedia(ev) { const files = Array.from(ev.target.files || []);
+files.forEach(file => { const reader = new FileReader(); reader.onload = () => {
+currentMedia.push({ name: file.name, type: file.type, data: reader.result });
+renderMedia(); scheduleAutosave(); }; reader.readAsDataURL(file); }); }
+
+async function toggleAudioRecord() { const btn =
+document.getElementById('audioRecBtn'); if (mediaRecorder && mediaRecorder.state
+=== 'recording') { mediaRecorder.stop(); btn.textContent = '🎙️ Record'; return;
+} try { const stream = await navigator.mediaDevices.getUserMedia({ audio: true
+}); audioChunks = []; mediaRecorder = new MediaRecorder(stream);
+mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+mediaRecorder.onstop = () => { const blob = new Blob(audioChunks, { type:
+'audio/webm' }); const reader = new FileReader(); reader.onload = () => {
+currentMedia.push({ name: 'Voice Note', type: 'audio/webm', data: reader.result
+}); renderMedia(); scheduleAutosave(); }; reader.readAsDataURL(blob);
+stream.getTracks().forEach(t => t.stop()); }; mediaRecorder.start();
+btn.textContent = '⏹️ Stop Rec'; } catch { App.toast('🎙️ Microphone permission
+denied or unavailable.'); } }
+
+function renderMedia() { const box = document.getElementById('jMediaPreview');
+if (!box) return; box.innerHTML = currentMedia.map((m, idx) => { let el = ''; if
+(m.type.startsWith('image/')) el = <img src="${m.data}"
+style="height:90px;border-radius:8px;">; else if (m.type.startsWith('video/'))
+el = <video src="${m.data}" controls
+style="height:90px;border-radius:8px;"></video>; else if
+(m.type.startsWith('audio/')) el = <audio src="${m.data}" controls
+style="height:36px;"></audio>; else el = <span class="pill">📎 ${m.name}</span>;
+return <div style="position:relative;">${el}<button
+onclick="JournalEngine.removeMedia(${idx})"
+style="position:absolute;top:-6px;right:-6px;background:var(--danger);color:#fff;border:none;border-radius:50%;width:20px;height:20px;cursor:pointer;font-size:0.7rem;">✕</button></div>;
+}).join(''); }
+
+function removeMedia(idx) { currentMedia.splice(idx, 1); renderMedia();
+scheduleAutosave(); }
+
+return { load, newEntry, selectEntry, saveCurrent, deleteCurrent,
+scheduleAutosave, renderList, exec, insertCode, insertTable, insertChecklist,
+insertEmoji, handleMedia, toggleAudioRecord, removeMedia, getAll: () => entries
+}; })();
+
+/* ============================================================================
+6. SECOND BRAIN ENGINE (Backlinks & Knowledge Hub)
+============================================================================ */
+const SecondBrainEngine = (() => { let notes = []; let currentId = null;
+
+async function load() { notes = (await StorageEngine.getAll('notes')).sort((a,
+b) => b.updatedAt - a.updatedAt);
+document.getElementById('navNoteCount').textContent = notes.length;
+document.getElementById('dashTotalNotes').textContent = ${notes.length} Second
+Brain notes; renderList(); if (notes.length && !currentId)
+selectNote(notes[0].id); else if (!notes.length) newNote(); }
+
+function newNote() { currentId = 'n_' + Date.now().toString(36);
+document.getElementById('sbTitle').value = '';
+document.getElementById('sbType').value = 'Note';
+document.getElementById('sbCollection').value = 'General';
+document.getElementById('sbTags').value = '';
+document.getElementById('sbContent').value = '';
+document.getElementById('sbBacklinks').innerHTML = ''; }
+
+function selectNote(id) { const n = notes.find(x => x.id === id); if (!n)
+return; currentId = n.id; document.getElementById('sbTitle').value = n.title;
+document.getElementById('sbType').value = n.type;
+document.getElementById('sbCollection').value = n.collection || 'General';
+document.getElementById('sbTags').value = (n.tags || []).join(', ');
+document.getElementById('sbContent').value = n.content; renderBacklinks(n);
+renderList(); }
+
+function renderBacklinks(note) { const box =
+document.getElementById('sbBacklinks'); const incoming = notes.filter(x => x.id
+!== note.id && (x.content || '').includes([[${note.title}]])); const outgoing =
+[...(note.content || '').matchAll(/[[(.*?)]]/g)].map(m => m[1]); box.innerHTML =
+🔗 Outgoing: ${outgoing.length ? outgoing.join(', ') : 'None'} | 🔙 Backlinks:
+${incoming.length ? incoming.map(i => i.title).join(', ') : 'None'}; }
+
+async function saveCurrent() { const title =
+document.getElementById('sbTitle').value.trim(); if (!title) return
+App.toast('Please enter a note title.'); const isNew = !notes.some(x => x.id ===
+currentId); const note = { id: currentId || ('n_' + Date.now().toString(36)),
+title, type: document.getElementById('sbType').value, collection:
+document.getElementById('sbCollection').value.trim() || 'General', tags:
+document.getElementById('sbTags').value.split(',').map(s =>
+s.trim()).filter(Boolean), content: document.getElementById('sbContent').value,
+updatedAt: Date.now() }; await StorageEngine.put('notes', note); notes = (await
+StorageEngine.getAll('notes')).sort((a, b) => b.updatedAt - a.updatedAt);
+document.getElementById('navNoteCount').textContent = notes.length;
+document.getElementById('dashTotalNotes').textContent = ${notes.length} Second
+Brain notes; renderList(); renderBacklinks(note); if (isNew) await
+GamificationEngine.addXP(25, 'Second Brain Note'); else App.toast('🧠 Knowledge
+Note Saved'); }
+
+async function deleteCurrent() { if (!currentId) return; await
+StorageEngine.remove('notes', currentId); notes = notes.filter(x => x.id !==
+currentId); renderList(); if (notes.length) selectNote(notes[0].id); else
+newNote(); }
+
+function renderList() { const list = document.getElementById('sbList'); if
+(!list) return; const q = (document.getElementById('sbSearch')?.value ||
+'').toLowerCase(); const cat =
+document.getElementById('sbCategoryFilter')?.value || 'all'; const filtered =
+notes.filter(n => (cat === 'all' || n.type === cat) &&
+(n.title.toLowerCase().includes(q) || n.content.toLowerCase().includes(q)) );
+list.innerHTML = filtered.map(n => <div
+onclick="SecondBrainEngine.selectNote('${n.id}')"
+style="padding:10px;border-radius:10px;cursor:pointer;border:1px solid ${n.id
+=== currentId ? 'var(--accent)' : 'var(--card-border)'};background:${n.id ===
+currentId ? 'var(--accent-glow)' : 'rgba(255,255,255,0.03)'}"> <div
+style="font-weight:700;font-size:0.86rem;">${n.title}</div> <div
+style="font-size:0.72rem;color:var(--text-muted);">${n.type} •
+${n.collection}</div> </div>).join('') || 'No notes found.'; }
+
+return { load, newNote, selectNote, saveCurrent, deleteCurrent, renderList,
+getAll: () => notes }; })();
+
+/* ============================================================================
+7. LIFE GRAPH™ ENGINE (Interactive Network Visualization)
+============================================================================ */
+const LifeGraphEngine = (() => { let nodes = [], edges = [], animId = null,
+selectedNode = null;
+
+function buildData() { nodes = []; edges = []; const journals =
+JournalEngine.getAll(); const notes = SecondBrainEngine.getAll(); const habits =
+HabitEngine.getAll(); const profile = App.getProfile();
+
+const center = { id: 'core_me', label: profile?.displayName || 'Me', type: 'goal', color: '#eab308', x: 380, y: 270, vx: 0, vy: 0, r: 22 };
+nodes.push(center);
+
+journals.slice(0, 18).forEach((j, i) => {
+  const n = { id: j.id, label: j.title.slice(0, 18), type: 'journal', color: '#8b5cf6', x: 180 + Math.random() * 400, y: 100 + Math.random() * 340, vx: 0, vy: 0, r: 12, raw: j };
+  nodes.push(n);
+  edges.push({ source: center, target: n });
+  (j.tags || []).forEach(t => {
+    let tNode = nodes.find(x => x.id === 'tag_' + t);
+    if (!tNode) {
+      tNode = { id: 'tag_' + t, label: '#' + t, type: 'tag', color: '#ec4899', x: 200 + Math.random() * 350, y: 100 + Math.random() * 340, vx: 0, vy: 0, r: 9 };
+      nodes.push(tNode);
+    }
+    edges.push({ source: n, target: tNode });
+  });
+});
+
+notes.slice(0, 18).forEach(nt => {
+  const n = { id: nt.id, label: nt.title.slice(0, 18), type: 'note', color: '#0ea5e9', x: 180 + Math.random() * 400, y: 100 + Math.random() * 340, vx: 0, vy: 0, r: 13, raw: nt };
+  nodes.push(n);
+  edges.push({ source: center, target: n });
+});
+
+habits.forEach(h => {
+  const n = { id: 'hab_' + h.id, label: h.name, type: 'habit', color: '#10b981', x: 180 + Math.random() * 400, y: 100 + Math.random() * 340, vx: 0, vy: 0, r: 11, raw: h };
+  nodes.push(n);
+  edges.push({ source: center, target: n });
+});
+
+}
+
+function rebuild() { buildData(); startLoop(); }
+
+function resetView() { rebuild(); }
+
+function startLoop() { const canvas =
+document.getElementById('lifeGraphCanvas'); if (!canvas) return; canvas.width =
+canvas.parentElement.clientWidth || 760; const ctx = canvas.getContext('2d'); if
+(animId) cancelAnimationFrame(animId);
+
+canvas.onclick = (e) => {
+  const rect = canvas.getBoundingClientRect();
+  const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+  selectedNode = nodes.find(n => Math.hypot(n.x - mx, n.y - my) <= n.r + 6);
+  if (selectedNode) {
+    const conns = edges.filter(ed => ed.source === selectedNode || ed.target === selectedNode).length;
+    document.getElementById('graphInspector').innerHTML = `
+      <div style="font-size:1.05rem;font-weight:800;color:#fff;margin-bottom:6px;">${selectedNode.label}</div>
+      <div class="pill" style="margin-bottom:8px;">Type: ${selectedNode.type.toUpperCase()}</div>
+      <p><strong>Connections:</strong> ${conns} linked nodes</p>
+      <p style="margin-top:6px;font-size:0.8rem;color:var(--text-muted);">Part of your Personal Intelligence Layer.</p>
+    `;
+  }
+};
+
+function tick() {
+  const w = canvas.width, h = canvas.height;
+  // Simple force simulation
+  for (let i = 0; i < nodes.length; i++) {
+    for (let j = i + 1; j < nodes.length; j++) {
+      const dx = nodes[j].x - nodes[i].x, dy = nodes[j].y - nodes[i].y;
+      const dist = Math.max(20, Math.hypot(dx, dy));
+      const force = 650 / (dist * dist);
+      nodes[i].vx -= (dx / dist) * force; nodes[i].vy -= (dy / dist) * force;
+      nodes[j].vx += (dx / dist) * force; nodes[j].vy += (dy / dist) * force;
+    }
+  }
+  edges.forEach(e => {
+    const dx = e.target.x - e.source.x, dy = e.target.y - e.source.y;
+    const dist = Math.max(1, Math.hypot(dx, dy));
+    const pull = (dist - 105) * 0.012;
+    e.source.vx += (dx / dist) * pull; e.source.vy += (dy / dist) * pull;
+    e.target.vx -= (dx / dist) * pull; e.target.vy -= (dy / dist) * pull;
+  });
+
+  ctx.clearRect(0, 0, w, h);
+  ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+  ctx.lineWidth = 1.2;
+  edges.forEach(e => {
+    ctx.beginPath(); ctx.moveTo(e.source.x, e.source.y); ctx.lineTo(e.target.x, e.target.y); ctx.stroke();
+  });
+
+  nodes.forEach(n => {
+    n.vx = (n.vx + (w / 2 - n.x) * 0.002) * 0.85;
+    n.vy = (n.vy + (h / 2 - n.y) * 0.002) * 0.85;
+    n.x = Math.max(30, Math.min(w - 30, n.x + n.vx));
+    n.y = Math.max(30, Math.min(h - 30, n.y + n.vy));
+
+    ctx.beginPath();
+    ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+    ctx.fillStyle = n.color;
+    ctx.fill();
+    if (selectedNode === n) { ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.stroke(); }
+
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = '11px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(n.label, n.x, n.y + n.r + 13);
+  });
+  animId = requestAnimationFrame(tick);
+}
+tick();
+
+}
+
+return { rebuild, resetView }; })();
+
+/* ============================================================================
+8. HABITS, MOOD, WELLNESS, MEMORY VAULT, FUTURE SELF, LEGACY BOOK
+============================================================================ */
+const HabitEngine = (() => { let habits = []; const PRESETS = ['Water Intake',
+'Sleep', 'Exercise', 'Reading', 'Meditation', 'Walking', 'Journaling'];
+
+async function load() { habits = await StorageEngine.getAll('habits'); if
+(!habits.length) { for (const name of PRESETS) { const h = { id: 'h_' +
+name.toLowerCase().replace(/\s/g, ''), name, streak: 0, completedDates: [] };
+await StorageEngine.put('habits', h); } habits = await
+StorageEngine.getAll('habits'); } render(); }
+
+async function toggleToday(id) { const h = habits.find(x => x.id === id); if
+(!h) return; const today = new Date().toISOString().slice(0, 10); if
+(h.completedDates.includes(today)) { h.completedDates =
+h.completedDates.filter(d => d !== today); h.streak = Math.max(0, h.streak - 1);
+} else { h.completedDates.push(today); h.streak += 1; await
+GamificationEngine.addXP(20, Completed Habit: ${h.name}); } await
+StorageEngine.put('habits', h); render(); }
+
+async function addCustomPrompt() { const name = prompt('Enter new habit name:');
+if (!name || !name.trim()) return; await StorageEngine.put('habits', { id: 'h_'
++ Date.now(), name: name.trim(), streak: 0, completedDates: [] }); habits =
+await StorageEngine.getAll('habits'); render(); }
+
+function render() { const today = new Date().toISOString().slice(0, 10); const
+maxStreak = Math.max(0, ...habits.map(h => h.streak)); if
+(document.getElementById('dashStreakPill'))
+document.getElementById('dashStreakPill').textContent = 🔥 ${maxStreak} Day
+Streak;
+
+const html = habits.map(h => {
+  const done = h.completedDates.includes(today);
+  return `<div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid ${done ? 'var(--success)' : 'var(--card-border)'}">
+    <div><strong>${h.name}</strong> <span style="font-size:0.76rem;color:var(--warning);">🔥 ${h.streak}d</span></div>
+    <button class="btn btn-sm ${done ? 'btn-success' : 'btn-primary'}" onclick="HabitEngine.toggleToday('${h.id}')">${done ? '✓ Done' : 'Complete'}</button>
+  </div>`;
+}).join('');
+
+if (document.getElementById('dashHabitList')) document.getElementById('dashHabitList').innerHTML = html;
+if (document.getElementById('habitListFull')) document.getElementById('habitListFull').innerHTML = html;
+
+}
+
+return { load, toggleToday, addCustomPrompt, render, getAll: () => habits };
+})();
+
+const MoodEngine = (() => { const WHEEL = ['😊 Happy', '🤩 Inspired', '😌 Calm', '🙏
+Grateful', '🤔 Reflective', '😴 Tired', '😰 Stressed', '😢 Sad']; let selectedMood =
+'😊 Happy'; let logs = [];
+
+async function load() { logs = (await StorageEngine.getAll('moods')).sort((a, b)
+=> b.createdAt - a.createdAt); const wheelBox =
+document.getElementById('moodWheelBtns'); if (wheelBox) { wheelBox.innerHTML =
+WHEEL.map(m => <button class="btn btn-sm ${m === selectedMood ? 'btn-primary' :
+''}" onclick="MoodEngine.selectMood('${m}')">${m}</button>).join(''); }
+render(); }
+
+function selectMood(m) { selectedMood = m;
+document.querySelectorAll('#moodWheelBtns button').forEach(b => b.className =
+'btn btn-sm ' + (b.textContent === m ? 'btn-primary' : '')); }
+
+async function logMood() { const entry = { id: 'm_' + Date.now(), mood:
+selectedMood, happiness: +document.getElementById('mHappy').value, energy:
++document.getElementById('mEnergy').value, stress:
++document.getElementById('mStress').value, anxiety:
++document.getElementById('mAnxiety').value, motivation:
++document.getElementById('mMotiv').value, productivity:
++document.getElementById('mProd').value, note:
+document.getElementById('mNote').value, createdAt: Date.now() }; await
+StorageEngine.put('moods', entry); logs.unshift(entry);
+document.getElementById('mNote').value = ''; await GamificationEngine.addXP(15,
+'Mood Check-In'); render(); }
+
+function render() { const hist = document.getElementById('moodHistoryList'); if
+(hist) { hist.innerHTML = logs.slice(0, 10).map(l => <div
+style="padding:8px 10px;border-radius:8px;background:rgba(255,255,255,0.04);font-size:0.82rem;">
+<strong>${l.mood}</strong> • Happy ${l.happiness}/10 • Energy ${l.energy}/10
+<div style="font-size:0.72rem;color:var(--text-muted);">${new
+Date(l.createdAt).toLocaleString()} ${l.note ? '— ' + l.note : ''}</div>
+</div>).join('') || 'No mood logs yet.'; } const dashSum =
+document.getElementById('dashMoodSummary'); if (dashSum) { const latest =
+logs[0]; dashSum.innerHTML = latest ? <div
+style="font-size:1.25rem;font-weight:800;margin-bottom:6px;">${latest.mood}</div>
+<div style="font-size:0.84rem;color:var(--text-secondary);">Happiness:
+${latest.happiness}/10 • Energy: ${latest.energy}/10 • Motivation:
+${latest.motivation}/10</div> : <div
+style="color:var(--text-muted);font-size:0.85rem;">Log your first mood check-in
+to unlock emotional analytics!</div>; }
+AnalyticsEngine.drawLineChart('moodChart', logs.slice(0, 10).reverse().map(l =>
+l.happiness), '#ec4899'); }
+
+return { load, selectMood, logMood, render, getAll: () => logs }; })();
+
+const WellnessEngine = (() => { async function load() { const today = new
+Date().toISOString().slice(0, 10); const all = await
+StorageEngine.getAll('wellness'); const rec = all.find(x => x.id === today); if
+(rec) { document.getElementById('wSteps').value = rec.steps;
+document.getElementById('wSleep').value = rec.sleep;
+document.getElementById('wWater').value = rec.water;
+document.getElementById('wCalories').value = rec.calories;
+document.getElementById('wExercise').value = rec.exercise;
+document.getElementById('wWeight').value = rec.weight;
+document.getElementById('wMeditation').value = rec.meditation;
+document.getElementById('wReading').value = rec.reading; } } async function
+saveToday() { const today = new Date().toISOString().slice(0, 10); await
+StorageEngine.put('wellness', { id: today, steps:
++document.getElementById('wSteps').value, sleep:
++document.getElementById('wSleep').value, water:
++document.getElementById('wWater').value, calories:
++document.getElementById('wCalories').value, exercise:
++document.getElementById('wExercise').value, weight:
++document.getElementById('wWeight').value, meditation:
++document.getElementById('wMeditation').value, reading:
++document.getElementById('wReading').value, updatedAt: Date.now() }); await
+GamificationEngine.addXP(20, 'Wellness Log'); } return { load, saveToday };
+})();
+
+const MemoryVaultEngine = (() => { let filter = 'all'; function setFilter(f) {
+filter = f; render(); } function render() { const grid =
+document.getElementById('memoryVaultGrid'); if (!grid) return; let items =
+JournalEngine.getAll(); if (filter === 'milestone') items = items.filter(j =>
+j.milestone); if (filter === 'happy') items = items.filter(j => (j.mood ||
+'').includes('Happy') || (j.mood || '').includes('Inspired')); if (filter ===
+'media') items = items.filter(j => (j.media || []).length > 0); grid.innerHTML =
+items.map(j => <div class="card"> <div
+style="display:flex;justify-content:space-between;margin-bottom:6px;"> <span
+class="pill">${j.type}</span><span>${j.mood}</span> </div> <h3
+style="font-size:1rem;margin-bottom:6px;">${j.milestone ? '⭐ ' :
+''}${j.title}</h3> <p
+style="font-size:0.82rem;color:var(--text-secondary);max-height:80px;overflow:hidden;">${(j.content
+|| '').replace(/<[^>]+>/g, '').slice(0, 140)}...</p> <div
+style="font-size:0.74rem;color:var(--text-muted);margin-top:10px;">${new
+Date(j.createdAt).toLocaleDateString()} • ${j.location || ''}</div>
+</div>).join('') || 'No memories match this filter yet.'; } return { setFilter,
+render }; })();
+
+const FutureSelfEngine = (() => { let list = []; async function load() { list =
+(await StorageEngine.getAll('futureMessages')).sort((a, b) => a.unlockAt -
+b.unlockAt); render(); } async function create() { const title =
+document.getElementById('fsTitle').value.trim(); const date =
+document.getElementById('fsDate').value; const time =
+document.getElementById('fsTime').value || '09:00'; const msg =
+document.getElementById('fsMessage').value.trim(); if (!title || !date || !msg)
+return App.toast('Please fill title, unlock date, and message.'); const unlockAt
+= new Date(${date}T${time}).getTime(); await StorageEngine.put('futureMessages',
+{ id: 'fs_' + Date.now(), title, msg, unlockAt, createdAt: Date.now() });
+document.getElementById('fsTitle').value = '';
+document.getElementById('fsMessage').value = ''; await
+GamificationEngine.addXP(25, 'Future Self Time Capsule'); load(); } function
+render() { const box = document.getElementById('fsList'); if (!box) return;
+const now = Date.now(); box.innerHTML = list.map(item => { const unlocked = now
+>= item.unlockAt; return <div class="card" style="padding:14px;"> <div
+style="display:flex;justify-content:space-between;align-items:center;">
+<strong>${unlocked ? '🔓' : '🔒'} ${item.title}</strong> <span class="pill">${new
+Date(item.unlockAt).toLocaleString()}</span> </div> <p
+style="margin-top:8px;font-size:0.86rem;color:var(--text-secondary);">
+${unlocked ? item.msg : '<em>Time-locked until opening date & time.</em>'} </p>
+</div>; }).join('') || 'No Future Self™ letters sealed yet.'; } return { load,
+create, render }; })();
+
+const LegacyBookEngine = (() => { function render() { const box =
+document.getElementById('legacyBookPreview'); if (!box) return; const profile =
+App.getProfile() || {}; const journals = JournalEngine.getAll(); box.innerHTML =
+<div style="text-align:center;padding:30px 10px;border-bottom:1px solid
+var(--card-border);margin-bottom:20px;"> <div style="font-size:2.5rem;">📖</div>
+<h2 style="font-size:1.8rem;margin:8px 0;">The Legacy Book of ${profile.fullName
+|| 'Subin Khullar'}</h2> <p style="color:var(--text-muted);">Generated by Dear
+Diary: The Daily Journal and Second Brain App • ${journals.length} Preserved
+Memories</p> </div> ${journals.slice(0, 15).map(j =>  {j.title}</h3>
+<div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:6px;">{new
+Date(j.createdAt).toLocaleDateString()} • ${j.type} • {j.mood}</div>
+<div>{j.content}  ).join('') || '<p
+style="text-align:center;color:var(--text-muted);">Write journal entries to
+populate your Legacy Book™.</p>'} ; } function printPDF() { render();
+window.print(); } return { render, printPDF }; })();
+
+/* ============================================================================
+9. ANALYTICS, LIFE DNA™, CALENDAR, AI INSIGHTS & EXPORT
+============================================================================ */
+const AnalyticsEngine = (() => { function drawLineChart(canvasId, values, color
+= '#8b5cf6') { const canvas = document.getElementById(canvasId); if (!canvas)
+return; canvas.width = canvas.parentElement.clientWidth || 400; const ctx =
+canvas.getContext('2d'); const w = canvas.width, h = canvas.height;
+ctx.clearRect(0, 0, w, h); const data = values.length ? values :
+[6, 7, 7, 8, 7, 9, 8, 9]; const max = Math.max(10, ...data); ctx.strokeStyle =
+color; ctx.lineWidth = 3; ctx.beginPath(); data.forEach((v, i) => { const x = 20
++ (i * (w - 40)) / Math.max(1, data.length - 1); const y = h - 24 - (v / max) *
+(h - 48); if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
+ctx.stroke(); data.forEach((v, i) => { const x = 20 + (i * (w - 40)) /
+Math.max(1, data.length - 1); const y = h - 24 - (v / max) * (h - 48);
+ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2); ctx.fillStyle = '#fff';
+ctx.fill(); }); }
+
+function renderLifeDNA() { const canvas =
+document.getElementById('lifeDnaCanvas'); if (!canvas) return; canvas.width =
+canvas.parentElement.clientWidth || 400; const ctx = canvas.getContext('2d');
+const w = canvas.width, h = canvas.height, cx = w / 2, cy = h / 2, r =
+Math.min(w, h) * 0.34; ctx.clearRect(0, 0, w, h);
+
+const journals = JournalEngine.getAll().length;
+const notes = SecondBrainEngine.getAll().length;
+const moods = MoodEngine.getAll().length;
+const habits = HabitEngine.getAll().reduce((s, x) => s + x.streak, 0);
+
+const dims = [
+  { label: 'Reflection', val: Math.min(100, 55 + journals * 5) },
+  { label: 'Knowledge', val: Math.min(100, 50 + notes * 6) },
+  { label: 'Consistency', val: Math.min(100, 52 + habits * 4) },
+  { label: 'Emotional IQ', val: Math.min(100, 60 + moods * 5) },
+  { label: 'Growth', val: Math.min(100, 58 + (journals + notes) * 3) },
+  { label: 'Wellness', val: 82 }
+];
+
+// Web rings
+[0.25, 0.5, 0.75, 1].forEach(scale => {
+  ctx.beginPath();
+  dims.forEach((_, i) => {
+    const ang = (Math.PI * 2 * i) / dims.length - Math.PI / 2;
+    const x = cx + Math.cos(ang) * r * scale, y = cy + Math.sin(ang) * r * scale;
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  });
+  ctx.closePath(); ctx.strokeStyle = 'rgba(255,255,255,0.14)'; ctx.stroke();
+});
+
+// Data polygon
+ctx.beginPath();
+dims.forEach((d, i) => {
+  const ang = (Math.PI * 2 * i) / dims.length - Math.PI / 2;
+  const x = cx + Math.cos(ang) * r * (d.val / 100);
+  const y = cy + Math.sin(ang) * r * (d.val / 100);
+  if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+});
+ctx.closePath();
+ctx.fillStyle = 'rgba(139, 92, 246, 0.35)'; ctx.fill();
+ctx.strokeStyle = '#ec4899'; ctx.lineWidth = 2.5; ctx.stroke();
+
+// Labels
+ctx.fillStyle = '#f8fafc'; ctx.font = '12px sans-serif'; ctx.textAlign = 'center';
+dims.forEach((d, i) => {
+  const ang = (Math.PI * 2 * i) / dims.length - Math.PI / 2;
+  ctx.fillText(`${d.label} (${d.val})`, cx + Math.cos(ang) * (r + 24), cy + Math.sin(ang) * (r + 20));
+});
+
+const sum = document.getElementById('lifeDnaSummary');
+if (sum) {
+  sum.innerHTML = `
+    <h3 style="color:var(--accent-3);margin-bottom:8px;">Archetype: The Conscious Architect 🧬</h3>
+    <p style="font-size:0.88rem;color:var(--text-secondary);margin-bottom:12px;">
+      Your Life DNA™ blends high self-reflection with structured Second Brain synthesis and steady habit momentum.
+    </p>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      ${dims.map(d => `<div><div style="display:flex;justify-content:space-between;font-size:0.8rem;"><span>${d.label}</span><span>${d.val}%</span></div><div class="progress-track"><div class="progress-fill" style="width:${d.val}%"></div></div></div>`).join('')}
+    </div>
+  `;
+}
+
+}
+
+function renderDashboardAndReports() { const jCount =
+JournalEngine.getAll().length; const nCount = SecondBrainEngine.getAll().length;
+const mLogs = MoodEngine.getAll(); const avgMood = mLogs.length ?
+(mLogs.reduce((s, m) => s + m.happiness, 0) / mLogs.length).toFixed(1) : '8.0';
+drawLineChart('dashChart', mLogs.slice(0, 12).reverse().map(m => m.happiness),
+'#06b6d4'); drawLineChart('analyticsBarCanvas', [jCount, nCount, mLogs.length,
+HabitEngine.getAll().length, 8, 10], '#8b5cf6'); const rep =
+document.getElementById('lifeReportSummary'); if (rep) { rep.innerHTML =
+<p><strong>Total Journal Entries:</strong> ${jCount}</p> <p><strong>Second Brain
+Notes:</strong> ${nCount}</p> <p><strong>Mood Check-Ins:</strong>
+${mLogs.length} (Avg Happiness: ${avgMood}/10)</p> <p><strong>XP
+Earned:</strong> ${GamificationEngine.getState().xp} XP</p>; } }
+
+return { drawLineChart, renderLifeDNA, renderDashboardAndReports }; })();
+
+const CalendarEngine = (() => { let viewDate = new Date(); function
+changeMonth(delta) { viewDate.setMonth(viewDate.getMonth() + delta); render(); }
+function render() { const hm = document.getElementById('activityHeatmap'); if
+(hm) { let cells = ''; for (let i = 0; i < 364; i++) { const lvl = (i * 7 +
+JournalEngine.getAll().length) % 5; cells += <div class="heat-cell ${lvl > 0 ?
+'heat-' + lvl : ''}" title="Day ${i + 1}"></div>; } hm.innerHTML = cells; }
+const grid = document.getElementById('calendarGrid'); if (!grid) return; const y
+= viewDate.getFullYear(), m = viewDate.getMonth();
+document.getElementById('calMonthLabel').textContent =
+viewDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }); const
+daysInMonth = new Date(y, m + 1, 0).getDate(); const journals =
+JournalEngine.getAll(); let html = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri',
+'Sat'].map(d => <div
+style="text-align:center;font-weight:700;font-size:0.76rem;color:var(--text-muted);">${d}</div>).join('');
+const firstDay = new Date(y, m, 1).getDay(); for (let i = 0; i < firstDay; i++)
+html += ''; for (let d = 1; d <= daysInMonth; d++) { const dateStr =
+${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}; const
+count = journals.filter(j => new Date(j.createdAt).toISOString().slice(0, 10)
+=== dateStr).length; html += <div
+style="padding:10px 6px;border-radius:10px;text-align:center;border:1px solid
+var(--card-border);background:${count ? 'var(--accent-glow)' :
+'rgba(255,255,255,0.03)'};"> <div style="font-weight:700;">${d}</div> ${count ?
+✍️ ${count} : ''} </div>; } grid.innerHTML = html; } return { changeMonth,
+render }; })();
+
+const AIEngine = (() => { function generateInsights() { const grid =
+document.getElementById('aiInsightsGrid'); if (!grid) return; const j =
+JournalEngine.getAll(); const n = SecondBrainEngine.getAll(); const cards = [ {
+title: '📝 AI Weekly Review Summary', body: You have authored ${j.length} journal
+entries and ${n.length} Second Brain notes. Your dominant emotional signature is
+positive and reflective. }, { title: '🎯 Goal & Habit Recommendation', body:
+'Pairing 10 minutes of evening journaling with your Reading habit can boost your
+Consistency Score by +14%.' }, { title: '🧠 Second Brain Synthesis', body:
+'Connect your recent Daily Journals with [[Knowledge Notes]] to enrich your Life
+Graph™ network density.' }, { title: '💡 Reflection Prompt for Today', body:
+'"What is one small win today that your future self 1 year from now will be
+grateful you documented?"' } ]; grid.innerHTML = cards.map(c => <div
+class="card"><div class="card-title">${c.title}</div><p
+style="font-size:0.88rem;color:var(--text-secondary);">${c.body}</p></div>).join('');
+} return { generateInsights }; })();
+
+const ExportEngine = (() => { async function exportJSON() { const dump = {}; for
+(const s of StorageEngine.STORES) dump[s] = await StorageEngine.getAll(s);
+downloadFile('DearDiary_Backup_' + new Date().toISOString().slice(0, 10) +
+'.json', JSON.stringify(dump, null, 2), 'application/json'); } async function
+exportCSV() { const journals = JournalEngine.getAll(); const rows = [['ID',
+'Title', 'Type', 'Mood', 'Location', 'Date']]; journals.forEach(j =>
+rows.push([j.id, "${(j.title || '').replace(/"/g, '""')}", j.type, j.mood,
+"${j.location || ''}", new Date(j.createdAt).toISOString()]));
+downloadFile('DearDiary_Journals.csv', rows.map(r => r.join(',')).join('\n'),
+'text/csv'); } function importJSON(ev) { const file = ev.target.files[0]; if
+(!file) return; const reader = new FileReader(); reader.onload = async () => {
+try { const data = JSON.parse(reader.result); for (const s of
+StorageEngine.STORES) { if (Array.isArray(data[s])) { for (const item of
+data[s]) await StorageEngine.put(s, item); } } App.toast('✅ Backup restored!
+Reloading...'); setTimeout(() => location.reload(), 900); } catch { App.toast('❌
+Invalid JSON backup file.'); } }; reader.readAsText(file); } function
+downloadFile(name, content, mime) { const a = document.createElement('a');
+a.href = URL.createObjectURL(new Blob([content], { type: mime })); a.download =
+name; a.click(); } return { exportJSON, exportCSV, importJSON }; })();
+
+/* ============================================================================
+10. NOTIFICATIONS & SECURITY ENGINE
+============================================================================ */
+const NotificationEngine = (() => { let reminders = []; async function load() {
+reminders = await StorageEngine.getAll('reminders'); render();
+setInterval(checkReminders, 60000); } async function addReminder() { const time
+= document.getElementById('remTime').value; const label =
+document.getElementById('remLabel').value.trim() || 'Journal Reminder'; if
+('Notification' in window && Notification.permission === 'default') await
+Notification.requestPermission(); await StorageEngine.put('reminders', { id:
+'rem_' + Date.now(), time, label }); document.getElementById('remLabel').value =
+''; load(); } async function remove(id) { await
+StorageEngine.remove('reminders', id); load(); } function render() { const box =
+document.getElementById('reminderList'); if (!box) return; box.innerHTML =
+reminders.map(r => <div
+style="display:flex;justify-content:space-between;align-items:center;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,0.04);">
+<span>⏰ <strong>${r.time}</strong> — ${r.label}</span> <button class="btn btn-sm
+btn-danger" onclick="NotificationEngine.remove('${r.id}')">✕</button>
+</div>).join(''); } function checkReminders() { const now = new Date(); const
+hhmm = ${String(now.getHours()).padStart(2,
+'0')}:${String(now.getMinutes()).padStart(2, '0')}; reminders.forEach(r => { if
+(r.time === hhmm && 'Notification' in window && Notification.permission ===
+'granted') { new Notification('Dear Diary 🎉☺️', { body: r.label }); } }); }
+return { load, addReminder, remove }; })();
+
+const SecurityEngine = (() => { let pin = ''; async function load() { const all
+= await StorageEngine.getAll('settings'); const p = all.find(x => x.id ===
+'pin'); if (p && p.value) { pin = p.value; lockApp(); } } async function
+savePin() { pin = document.getElementById('sPin').value.trim(); await
+StorageEngine.put('settings', { id: 'pin', value: pin }); App.toast(pin ? '🔒 PIN
+Lock Enabled' : '🔓 PIN Lock Disabled'); } function lockApp() { if (!pin) return
+App.toast('Set a PIN in Settings → Security first.');
+document.getElementById('unlockPinInput').value = '';
+document.getElementById('lockOverlay').classList.add('open'); } function
+unlock() { if (document.getElementById('unlockPinInput').value === pin) {
+document.getElementById('lockOverlay').classList.remove('open'); } else {
+App.toast('❌ Incorrect PIN'); } } return { load, savePin, lockApp, unlock };
+})();
+
+/* ============================================================================
+11. ONBOARDING WIZARD
+============================================================================ */
+const Onboarding = (() => { let step = 1; let avatarData = ''; const data = {
+fullName: 'Subin Khullar', displayName: 'Subin', username: 'subin', gender:
+'Prefer not to say', dob: '1995-01-01', country: 'India', state: 'Haryana',
+city: 'Gurugram', timezone: 'GMT+05:30', occupation: 'Creator & Technologist',
+interests: 'Technology, Writing, Growth', goals: 'Build a meaningful life
+legacy', bio: '', theme: 'cosmic' };
+
+function start() { step = 1;
+document.getElementById('onboardingOverlay').classList.add('open'); render(); }
+
+function render() { document.getElementById('obDots').innerHTML =
+[1, 2, 3, 4, 5, 6].map(i => <div class="step-dot ${i === step ? 'active' :
+''}"></div>).join(''); document.getElementById('obPrevBtn').style.visibility =
+step === 1 ? 'hidden' : 'visible';
+document.getElementById('obNextBtn').textContent = step === 6 ? 'Launch Dear
+Diary 🚀' : 'Continue →';
+
+const box = document.getElementById('obStepContent');
+if (step === 1) {
+  box.innerHTML = `<div style="text-align:center;padding:20px 0;">
+    <div style="font-size:3.5rem;margin-bottom:10px;">📔✨</div>
+    <h2 style="font-size:1.8rem;margin-bottom:8px;">Welcome to Dear Diary 🎉☺️</h2>
+    <p style="font-size:1.05rem;color:var(--accent-3);font-weight:600;">Your Journal. Your Memories. Your Second Brain.</p>
+    <p style="color:var(--text-secondary);margin-top:14px;font-size:0.9rem;">An offline-first Life Operating System designed to help you understand, remember, improve, analyze, and preserve your entire life.</p>
+  </div>`;
+} else if (step === 2) {
+  box.innerHTML = `<h3 style="margin-bottom:12px;">Step 2: Personalize Your Profile</h3>
+    <div class="grid grid-2" style="gap:10px;">
+      <div><label>Full Name</label><input id="obFull" value="${data.fullName}"></div>
+      <div><label>Preferred Display Name</label><input id="obDisp" value="${data.displayName}"></div>
+      <div><label>Username</label><input id="obUser" value="${data.username}"></div>
+      <div><label>Profile Picture</label><input type="file" accept="image/*" onchange="Onboarding.handleAvatar(event)"></div>
+      <div><label>Country</label><input id="obCountry" value="${data.country}"></div>
+      <div><label>State</label><input id="obState" value="${data.state}"></div>
+      <div><label>City</label><input id="obCity" value="${data.city}"></div>
+      <div><label>Occupation</label><input id="obOcc" value="${data.occupation}"></div>
+      <div><label>Interests</label><input id="obInt" value="${data.interests}"></div>
+      <div><label>Life Goals</label><input id="obGoals" value="${data.goals}"></div>
+    </div>`;
+} else if (step === 3) {
+  const themes = [
+    ['cosmic', 'Cosmic'], ['ocean', 'Ocean'], ['forest', 'Forest'],
+    ['sunset', 'Sunset'], ['royal', 'Royal Gold'], ['cyberpunk', 'Cyberpunk'], ['minimal', 'Minimal White']
+  ];
+  box.innerHTML = `<h3 style="margin-bottom:12px;">Step 3: Choose Your Aesthetic</h3>
+    <div class="grid grid-3" style="gap:10px;">
+      ${themes.map(([k, lbl]) => `<button class="btn ${data.theme === k ? 'btn-primary' : ''}" onclick="Onboarding.pickTheme('${k}')">${lbl}</button>`).join('')}
+    </div>`;
+} else if (step === 4) {
+  box.innerHTML = `<h3 style="margin-bottom:12px;">Step 4: Notification Reminders</h3>
+    <div class="grid grid-2" style="gap:10px;">
+      <div><label>Morning Reminder</label><input type="time" value="08:00" id="obRem1"></div>
+      <div><label>Afternoon Reminder</label><input type="time" value="13:00" id="obRem2"></div>
+      <div><label>Evening Reminder</label><input type="time" value="19:30" id="obRem3"></div>
+      <div><label>Night Reflection</label><input type="time" value="22:00" id="obRem4"></div>
+    </div>`;
+} else if (step === 5) {
+  box.innerHTML = `<h3 style="margin-bottom:12px;">Step 5: Core Habits Ready</h3>
+    <p style="color:var(--text-secondary);font-size:0.88rem;margin-bottom:12px;">Your Life OS comes pre-configured with 7 scientifically backed daily habits:</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      ${['💧 Water Intake', '😴 Sleep', '🏋️ Exercise', '📚 Reading', '🧘 Meditation', '🚶 Walking', '✍️ Journaling'].map(h => `<span class="pill pill-accent">${h}</span>`).join('')}
+    </div>`;
+} else if (step === 6) {
+  box.innerHTML = `<div style="text-align:center;padding:20px 0;">
+    <div style="font-size:3rem;">🚀🎉</div>
+    <h2 style="margin:10px 0;">Your Life Operating System is Ready!</h2>
+    <p style="color:var(--text-secondary);">Click below to launch your personalized dashboard and earn your first +50 XP.</p>
+  </div>`;
+}
+
+}
+
+function handleAvatar(ev) { const f = ev.target.files[0]; if (!f) return; const
+r = new FileReader(); r.onload = () => { avatarData = r.result; };
+r.readAsDataURL(f); }
+
+function pickTheme(t) { data.theme = t; ThemeEngine.setTheme(t); render(); }
+
+function prev() { if (step > 1) { step--; render(); } }
+
+async function next() { if (step === 2) { data.fullName =
+document.getElementById('obFull').value || 'Subin Khullar'; data.displayName =
+document.getElementById('obDisp').value || 'Subin'; data.username =
+document.getElementById('obUser').value || 'subin'; data.country =
+document.getElementById('obCountry').value || 'India'; data.state =
+document.getElementById('obState').value || 'Haryana'; data.city =
+document.getElementById('obCity').value || 'Gurugram'; data.occupation =
+document.getElementById('obOcc').value || ''; data.interests =
+document.getElementById('obInt').value || ''; data.goals =
+document.getElementById('obGoals').value || ''; } if (step < 6) { step++;
+render(); return; }
+
+await StorageEngine.put('profile', { id: 'main', ...data, avatar: avatarData, onboarded: true });
+document.getElementById('onboardingOverlay').classList.remove('open');
+await App.loadProfile();
+await GamificationEngine.addXP(50, 'Life OS Initialized');
+
+}
+
+return { start, prev, next, pickTheme, handleAvatar }; })();
+
+/* ============================================================================
+12. MAIN APP CONTROLLER
+============================================================================ */
+const App = (() => { let profile = null; const QUOTES = [ 'Every day is another
+page in your story.', 'Small reflections create big transformations.', 'Your
+future self will thank you.', "Today's thoughts become tomorrow's wisdom.", 'One
+journal entry can change a life.' ]; const FAQS = [ { q: 'Is my data stored
+offline?', a: 'Yes! 100% of your journals, Second Brain notes, media, and
+analytics are stored locally in IndexedDB with LocalStorage fallback.' }, { q:
+'How do [[Backlinks]] work in Second Brain?', a: 'Type [[Note Title]] inside any
+Second Brain note to automatically link notes and build your knowledge graph.'
+}, { q: 'How do I install Dear Diary as an app?', a: 'Click the "📲 INSTALL APP"
+button in the top header or use your browser menu → Add to Home Screen.' }, { q:
+'How do Levels 1–500 work?', a: 'Every journal (+30 XP), note (+25 XP), habit
+(+20 XP), and mood check-in (+15 XP) levels you up toward Level 500.' } ];
+
+async function init() { await StorageEngine.init(); PWAEngine.init(); await
+ThemeEngine.load(); await SecurityEngine.load();
+
+const profs = await StorageEngine.getAll('profile');
+if (!profs.length) {
+  Onboarding.start();
+} else {
+  profile = profs[0];
+  await loadProfile();
+}
+
+await GamificationEngine.load();
+await JournalEngine.load();
+await SecondBrainEngine.load();
+await HabitEngine.load();
+await MoodEngine.load();
+await WellnessEngine.load();
+await FutureSelfEngine.load();
+await NotificationEngine.load();
+
+startClock();
+rotateQuotes();
+setupNav();
+renderFAQ();
+updateAboutDiagnostics();
+AnalyticsEngine.renderDashboardAndReports();
+
+}
+
+async function loadProfile() { const profs = await
+StorageEngine.getAll('profile'); if (!profs.length) return; profile = profs[0];
+document.getElementById('headerLocation').textContent = ${profile.city},
+${profile.state}, ${profile.country};
+document.getElementById('headerTimezone').textContent = profile.timezone ||
+'GMT+05:30'; const av = document.getElementById('headerAvatar'); if
+(profile.avatar) av.innerHTML = <img src="${profile.avatar}"
+style="width:100%;height:100%;object-fit:cover;">; else av.textContent =
+(profile.displayName || 'S')[0].toUpperCase();
+
+if (document.getElementById('pFullName')) {
+  document.getElementById('pFullName').value = profile.fullName || '';
+  document.getElementById('pDisplayName').value = profile.displayName || '';
+  document.getElementById('pOccupation').value = profile.occupation || '';
+  document.getElementById('pGoals').value = profile.goals || '';
+}
+updateGreeting();
+
+}
+
+function updateGreeting() { const h = new Date().getHours(); const name =
+profile?.displayName || 'Subin'; let greet = Good Night, ${name} 🌙; if (h >= 5
+&& h < 12) greet = Good Morning, ${name} ☀️; else if (h >= 12 && h < 17) greet =
+Good Afternoon, ${name} 🌤️; else if (h >= 17 && h < 21) greet = Good Evening,
+${name} 🌇; document.getElementById('smartGreeting').textContent = greet; }
+
+function startClock() { const tick = () => { const now = new Date();
+document.getElementById('liveTime').textContent =
+now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second:
+'2-digit' }); document.getElementById('liveDate').textContent =
+now.toLocaleDateString('en-US', { weekday: 'long', day: '2-digit', month:
+'long', year: 'numeric' }); updateGreeting(); }; tick();
+setInterval(tick, 1000); }
+
+function rotateQuotes() { let idx = 0; setInterval(() => { idx = (idx + 1) %
+QUOTES.length; document.getElementById('quoteRotator').textContent =
+QUOTES[idx]; }, 6000); }
+
+function setupNav() { document.querySelectorAll('#navMenu
+.nav-item').forEach(btn => { btn.addEventListener('click', () => {
+navigate(btn.dataset.page);
+document.getElementById('sidebar').classList.remove('open'); }); });
+document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+document.getElementById('sidebar').classList.toggle('open'); });
+document.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) &&
+e.key.toLowerCase() === 'k') { e.preventDefault(); openSearchModal(); } }); }
+
+function navigate(page) { document.querySelectorAll('.page-section').forEach(s
+=> s.classList.remove('active')); document.querySelectorAll('#navMenu
+.nav-item').forEach(b => b.classList.toggle('active', b.dataset.page === page));
+const target = document.getElementById('page-' + page); if (target)
+target.classList.add('active');
+
+if (page === 'lifegraph') LifeGraphEngine.rebuild();
+if (page === 'lifedna') AnalyticsEngine.renderLifeDNA();
+if (page === 'memoryvault') MemoryVaultEngine.render();
+if (page === 'legacybook') LegacyBookEngine.render();
+if (page === 'calendar') CalendarEngine.render();
+if (page === 'analytics' || page === 'dashboard') AnalyticsEngine.renderDashboardAndReports();
+if (page === 'aiinsights') AIEngine.generateInsights();
+if (page === 'about') updateAboutDiagnostics();
+
+}
+
+function openSearchModal() {
+document.getElementById('searchModal').classList.add('open');
+document.getElementById('globalSearchInput').focus(); } function closeModal(id)
+{ document.getElementById(id).classList.remove('open'); }
+
+function runGlobalSearch() { const q =
+document.getElementById('globalSearchInput').value.toLowerCase().trim(); const
+box = document.getElementById('globalSearchResults'); if (!q) { box.innerHTML =
+''; return; } const jHits = JournalEngine.getAll().filter(j => (j.title +
+j.content + (j.tags || []).join(' ')).toLowerCase().includes(q)); const nHits =
+SecondBrainEngine.getAll().filter(n => (n.title +
+n.content).toLowerCase().includes(q)); box.innerHTML = [ ...jHits.map(j => <div
+class="card" style="padding:10px;cursor:pointer;"
+onclick="App.closeModal('searchModal');App.navigate('journals');JournalEngine.selectEntry('${j.id}')">✍️
+<strong>${j.title}</strong> <small>(${j.type})</small></div>), ...nHits.map(n =>
+<div class="card" style="padding:10px;cursor:pointer;"
+onclick="App.closeModal('searchModal');App.navigate('secondbrain');SecondBrainEngine.selectNote('${n.id}')">🧠
+<strong>${n.title}</strong> <small>(${n.type})</small></div>) ].join('') || 'No
+matching records found.'; }
+
+function openLocationModal() { document.getElementById('locCity').value =
+profile?.city || 'Gurugram'; document.getElementById('locState').value =
+profile?.state || 'Haryana'; document.getElementById('locCountry').value =
+profile?.country || 'India'; document.getElementById('locTz').value =
+profile?.timezone || 'GMT+05:30';
+document.getElementById('locationModal').classList.add('open'); }
+
+function detectGeo() { if (!navigator.geolocation) return toast('Geolocation
+unavailable.'); navigator.geolocation.getCurrentPosition(() => { const tz =
+Intl.DateTimeFormat().resolvedOptions().timeZone;
+document.getElementById('locTz').value = tz; toast('📡 Time zone detected: ' +
+tz); }, () => toast('Location permission denied. You can edit manually.')); }
+
+async function saveLocation() { if (!profile) profile = { id: 'main' };
+profile.city = document.getElementById('locCity').value; profile.state =
+document.getElementById('locState').value; profile.country =
+document.getElementById('locCountry').value; profile.timezone =
+document.getElementById('locTz').value; await StorageEngine.put('profile',
+profile); loadProfile(); closeModal('locationModal'); toast('📍 Location
+updated'); }
+
+async function saveProfileFromSettings() { if (!profile) profile = { id: 'main'
+}; profile.fullName = document.getElementById('pFullName').value;
+profile.displayName = document.getElementById('pDisplayName').value;
+profile.occupation = document.getElementById('pOccupation').value; profile.goals
+= document.getElementById('pGoals').value; await StorageEngine.put('profile',
+profile); loadProfile(); toast('👤 Profile updated'); }
+
+async function resetProfileConfirm() { if (confirm('Are you sure you want to
+reset ALL offline data? This cannot be undone.')) { await
+StorageEngine.clearAll(); location.reload(); } }
+
+function renderFAQ() { const q = (document.getElementById('faqSearch')?.value ||
+'').toLowerCase(); const box = document.getElementById('faqList'); if (!box)
+return; box.innerHTML = FAQS.filter(f => f.q.toLowerCase().includes(q) ||
+f.a.toLowerCase().includes(q)) .map(f => <div
+style="padding:10px;border-radius:10px;background:rgba(255,255,255,0.04);"><strong>${f.q}</strong><p
+style="font-size:0.84rem;color:var(--text-secondary);margin-top:4px;">${f.a}</p></div>).join('');
+}
+
+function updateAboutDiagnostics() { const box =
+document.getElementById('aboutDiagnostics'); if (!box) return; const journals =
+JournalEngine.getAll(); const mediaCount = journals.reduce((s, j) => s +
+(j.media?.length || 0), 0); box.innerHTML = <div><strong>Version:</strong>
+v2.0.26 • <strong>Build:</strong> 20261209</div> <div><strong>Total
+Journals:</strong> ${journals.length} • <strong>Second Brain Notes:</strong>
+${SecondBrainEngine.getAll().length}</div> <div><strong>Total Media
+Items:</strong> ${mediaCount} • <strong>Achievements:</strong>
+${GamificationEngine.getState().unlocked.length} /
+${GamificationEngine.CATALOG.length}</div>; }
+
+function toast(msg) { const c = document.getElementById('toastContainer'); const
+el = document.createElement('div'); el.className = 'toast'; el.textContent =
+msg; c.appendChild(el); setTimeout(() => el.remove(), 3400); }
+
+return { init, navigate, loadProfile, getProfile: () => profile,
+openSearchModal, closeModal, runGlobalSearch, openLocationModal, detectGeo,
+saveLocation, saveProfileFromSettings, resetProfileConfirm, renderFAQ, toast };
+})();
+
+window.addEventListener('DOMContentLoaded', App.init); 
+</script>
+</body>
+</html>
