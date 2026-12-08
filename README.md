@@ -4,17 +4,6 @@
 >
 > Transform thoughts, memories, habits, goals, emotions, and experiences into a lifelong digital intelligence system.
 
----
-
-https://img.shields.io/badge/PWA-Installable-blue
-https://img.shields.io/badge/Offline-Ready-green
-https://img.shields.io/badge/Vanilla-JavaScript-yellow
-https://img.shields.io/badge/IndexedDB-Supported-purple
-https://img.shields.io/badge/Version-1.0.0-orange
-https://img.shields.io/badge/Author-Subin%20Khullar-red
-
----
-
 # 🌟 Overview
 
 **Dear Diary** is not a conventional journaling application.
